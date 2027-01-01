@@ -6,8 +6,6 @@
 
 无需单独安装外部 GUI，在 Harness 左侧导航进入 LoRA Lab，即可调节可视化滑块、输入测试问题、比较模型输出、自动搜索权重组合及导出可复现实验报告
 
-![DeepSeek Harness 原生 LoRA Lab 权重滑块与本地模型 A/B 对照界面](assets/native-panel.png)
-
 > Independent community plugin · 非 DeepSeek 官方产品 · 支持本地 llama.cpp 模型，不支持修改 DeepSeek 云 API 的模型权重
 
 ## 适用于哪些需求

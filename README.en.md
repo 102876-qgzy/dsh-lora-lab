@@ -6,8 +6,6 @@ LoRA Lab is an independent native DeepSeek Harness plugin for **local LLM LoRA w
 
 Its integrated workbench uses the localhost llama.cpp inference server and compatible GGUF LoRA adapters. No standalone graphical application is required
 
-![LoRA Lab native DeepSeek Harness sidebar and weight controls](assets/native-panel.png)
-
 ## What it does
 
 - Visual sliders and precise numeric LoRA scale controls, with saved and imported weight presets
