@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LoRA Lab 实验报告</title><style>body{background:#101321;color:#eef0fa;font:16px/1.6 system-ui;margin:auto;max-width:1100px;padding:28px}h1{font-size:2rem;margin-bottom:4px}p{color:#b3bbd2}section{border:1px solid #343957;background:#191e30;padding:21px;border-radius:14px;margin:20px 0;overflow:auto}table{border-collapse:collapse;width:100%}th,td{padding:10px;text-align:left;border-bottom:1px solid #343957}code,pre{color:#c8ceff;white-space:pre-wrap;overflow-wrap:anywhere}details{border-bottom:1px solid #343957;padding:12px}summary{cursor:pointer}.badge{color:#9ee9cc}</style><h1>LoRA Lab / 权重实验报告</h1><p>本地模型：qwen.gguf · 2027-01-01T13:57:35.231Z</p><p class="badge">运行完整，前后全局状态一致</p><section><h2>组合对照</h2><table><thead><tr><th>权重组合</th><th>通过 / 已评分</th><th>通过率</th><th>错误</th><th>均耗时 ms</th><th>生成 tok/s</th></tr></thead><tbody><tr><td>全零基线</td><td>0 / 0</td><td>不评分</td><td>0</td><td>1969.0</td><td>0.0</td></tr><tr><td>当前权重</td><td>0 / 0</td><td>不评分</td><td>0</td><td>385.0</td><td>0.0</td></tr></tbody></table><p>仅统计成功响应；错误单列。观察型用例不参与评分。小样本不能证明总体模型能力。</p></section><section><h2>逐项结果</h2><details><summary>manual · 全零基线 · 观察</summary><pre> Paris</pre><p>Seed 42 · 1969 ms</p><pre>[]</pre></details><details><summary>manual · 当前权重 · 观察</summary><pre> Paris</pre><p>Seed 42 · 385 ms</p><pre>[]</pre></details></section><section><h2>可复现参数</h2><p>配置 SHA-256：<code>580dd55ae9d0609785cb79313174266ab3da8cb238fcc51fc44512d4dc1b1d28</code></p><pre>{
+  &quot;seed&quot;: 42,
+  &quot;maxTokens&quot;: 1,
+  &quot;repeats&quot;: 1,
+  &quot;cases&quot;: [
+    {
+      &quot;id&quot;: &quot;manual&quot;,
+      &quot;mode&quot;: &quot;completion&quot;,
+      &quot;prompt&quot;: &quot;The capital of France is&quot;,
+      &quot;expect&quot;: {
+        &quot;type&quot;: &quot;observe&quot;
+      }
+    }
+  ],
+  &quot;variants&quot;: [
+    {
+      &quot;name&quot;: &quot;全零基线&quot;,
+      &quot;lora&quot;: [
+        {
+          &quot;id&quot;: 0,
+          &quot;scale&quot;: 0
+        },
+        {
+          &quot;id&quot;: 1,
+          &quot;scale&quot;: 0
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;当前权重&quot;,
+      &quot;lora&quot;: [
+        {
+          &quot;id&quot;: 0,
+          &quot;scale&quot;: 1
+        },
+        {
+          &quot;id&quot;: 1,
+          &quot;scale&quot;: 0
+        }
+      ]
+    }
+  ]
+}</pre></section></html>

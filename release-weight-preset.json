@@ -1,0 +1,30 @@
+{
+  "schema": "dsh-lora-lab-weights-v1",
+  "model": {
+    "model": "qwen.gguf",
+    "modelFile": "qwen.gguf",
+    "build": "b13880-2836c22f3",
+    "adapters": [
+      {
+        "id": 0,
+        "name": "git.gguf",
+        "scale": 1
+      },
+      {
+        "id": 1,
+        "name": "imagemagick.gguf",
+        "scale": 1
+      }
+    ]
+  },
+  "lora": [
+    {
+      "id": 0,
+      "scale": 0.333
+    },
+    {
+      "id": 1,
+      "scale": 0
+    }
+  ]
+}

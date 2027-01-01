@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "description": "Native DeepSeek Harness workbench for local LLM LoRA scaling, weight search, A/B evaluation and GGUF adapter interaction analysis with llama.cpp",
+    "title": "LoRA Lab · Adapter Evaluation"
+  }
+}

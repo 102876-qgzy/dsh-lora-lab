@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "description": "本地大语言模型 LoRA 权重调节、自动寻优、A/B 对照评测与适配器交互分析，支持 llama.cpp GGUF，直接运行于 DeepSeek Harness",
+    "title": "LoRA Lab · 权重实验工作台"
+  }
+}

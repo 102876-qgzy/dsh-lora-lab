@@ -1,0 +1,67 @@
+
+> dsh-lora-lab@0.3.1 test
+> node --test
+
+✔ loopback normalization (4.52839ms)
+✔ blocks non-local URLs, credentials, redirect targets and paths (1.692384ms)
+✔ materializes every adapter scale including zeros (3.757803ms)
+✔ rejects unknown adapter (0.690589ms)
+✔ rejects out-of-range and nonnumeric weights (1.355611ms)
+✔ rejects missing baseline, duplicate IDs, duplicate variants (0.67756ms)
+✔ rejects too-large experiments (0.232239ms)
+✔ no loaded adapters error (0.383811ms)
+✔ exact score trims whitespace; observe is unscored (0.517767ms)
+✔ tool arguments are structurally compared without execution (1.133977ms)
+✔ stable config hash ignores object key order (0.297786ms)
+✔ comparison sends explicit weights without any global mutation (8.566022ms)
+✔ error is not counted as successful or scored (2.162722ms)
+✔ detects global state drift (1.667798ms)
+✔ cancellation stops experiment (0.505589ms)
+✔ rejects global writes even before networking (0.45179ms)
+✔ report escapes model content (0.371232ms)
+✔ native manager inspect lists adapters (3.690414ms)
+✔ native remote endpoint restricted to loopback (2.745654ms)
+✔ native job compare, re-open panel state, export (63.440018ms)
+✔ concurrent native job rejected (3.156524ms)
+✔ cancel native job (14.822628ms)
+✔ invalid native configuration fails without inference (13.152206ms)
+✔ closed manager cannot launch jobs (0.825456ms)
+✔ unknown actions excluded and example loads (10.70586ms)
+✔ verified scale can omit explicitly disabled adapter (5.954454ms)
+✔ missing server echo is labelled unconfirmed (0.390801ms)
+✔ ignoring weight or reporting wrong scale fails (5.569001ms)
+✔ duplicates or unexpected active adapter rejected (0.665582ms)
+✔ empty or truncated answer cannot pass no-tool test (0.386425ms)
+✔ truncated tool output cannot pass even with correct arguments (0.221724ms)
+✔ result includes confirmed weight evidence and treats zero speed as unavailable (4.857511ms)
+✔ response model mismatch invalidates comparison (2.475138ms)
+✔ weight echo mismatch marks candidate error (1.007042ms)
+✔ plugin disposal aborts ongoing inspection (2.618317ms)
+✔ source UI labels have no terminal Chinese periods (2.294323ms)
+✔ client build uses native RPC only, not local standalone fetch transport (8.518762ms)
+✔ grid calculates reserve and exact space (24.623025ms)
+✔ rejects non-disjoint datasets (10.562977ms)
+✔ rejects duplicate prompts in same split (2.79833ms)
+✔ rejects observe-only scoring (3.728571ms)
+✔ rejects unknown adapter, missing 0, duplicate scales (1.317626ms)
+✔ grid cannot exceed budget (6.274458ms)
+✔ grid searches all combinations and retains disjoint validation (71.010378ms)
+✔ holdout does not reselect another candidate; overfit winner rejected (19.950105ms)
+✔ ties prefer baseline with least intervention (12.046967ms)
+✔ beam respects tight budget and reserves all validation combinations (1.636513ms)
+✔ beam expands a good parent (3.929996ms)
+✔ negative interaction and worse pair is conflict (2.048194ms)
+✔ positive interaction and better pair is synergy (1.797989ms)
+✔ unpaired evidence is inconclusive (0.251257ms)
+✔ failed candidate makes recommendation inconclusive (2.740722ms)
+✔ server drift aborts search (1.619116ms)
+✔ cancellation before model request (0.642764ms)
+✔ search report escapes prompt and output (10.484623ms)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 55
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1279.432019

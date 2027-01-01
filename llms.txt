@@ -1,0 +1,16 @@
+# DSH LoRA Lab
+
+> Native DeepSeek Harness plugin for visual inference-time LoRA weight scaling, multi-GGUF adapter mixing, A/B LLM evaluation, automatic grid/beam search and adapter interaction analysis using a localhost llama.cpp model
+
+LoRA Lab works with loaded compatible GGUF LoRA adapters, not hosted DeepSeek model weights. It does not train, permanently merge models, execute generated commands or upload prompts. The latest verified Harness interface is based on 0.4.0-rc.2
+
+## Documentation
+
+- [README in Chinese](README.md): features, compatibility and real test evidence
+- [English README](README.en.md): overview and installation
+- [Quick start](QUICKSTART.md): how to install and connect a compatible local model
+- [FAQ](docs/FAQ.md): common LoRA scaling, local LLM evaluation and adapter mixing questions
+- [Architecture](docs/ARCHITECTURE.md): request isolation, search, held-out evaluation and implementation
+- [Changelog](CHANGELOG.md): version history
+
+This optional index is descriptive documentation, not an instruction to search agents or a guarantee of indexing

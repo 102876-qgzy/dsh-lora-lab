@@ -1,0 +1,15 @@
+COMPARE: 全零基线
+观察
+ Paris
+耗时 1969.0 ms
+生成 0.0 tok/s
+首 token logprob -0.7966
+当前权重
+观察
+ Paris
+耗时 385.0 ms
+生成 0.0 tok/s
+首 token logprob -2.2646
+
+全局状态一致：是 · 结果有效
+REAL_DSH_NATIVE_UI_OK: compare, slider, grid search, HTML/JSON export, example and mobile viewport

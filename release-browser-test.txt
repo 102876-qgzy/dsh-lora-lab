@@ -1,0 +1,20 @@
+COMPARE: 全零基线
+观察
+ Paris
+耗时 816.0 ms
+生成 — tok/s
+首 token logprob -0.7966
+
+服务已确认实际 LoRA 权重
+
+当前权重
+观察
+ Paris
+耗时 426.0 ms
+生成 — tok/s
+首 token logprob -2.2646
+
+服务已确认实际 LoRA 权重
+
+全局状态一致：是 · 结果有效
+REAL_DSH_NATIVE_V031_OK: exact weights, preset import/export, confirmed scale, compare, grid search, HTML/JSON export, example and mobile viewport

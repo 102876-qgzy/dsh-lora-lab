@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createNativeJobs} from '../src/native-jobs.js';
+const adapters=[{id:0,name:'a.gguf',scale:0},{id:1,name:'b.gguf',scale:0}];
+const config={maxTokens:1,cases:[{id:'check',prompt:'test',expect:{type:'observe'}}],variants:[{name:'base',lora:[]},{name:'mix',lora:[{id:0,scale:1}]}]};
+const factory=({signal})=>({inspect:async()=>({model:'test',adapters}),request:async(path,body)=>{await new Promise((resolve,reject)=>{const timer=setTimeout(resolve,15);signal?.addEventListener('abort',()=>{clearTimeout(timer);reject(signal.reason);},{once:true});});return {data:{content:body.lora[0].scale?'adjusted':'baseline',tokens_predicted:1},latencyMs:1};}});
+async function waitJob(manager,id){for(let i=0;i<100;i++){const r=await manager.request('poll',{id});if(r.state!=='running')return r;await new Promise(r=>setTimeout(r,10));}throw Error('timeout');}
+test('native manager inspect lists adapters',async()=>{const m=createNativeJobs({clientFactory:factory});assert.equal((await m.request('inspect',{endpoint:'http://localhost:8080'})).adapters.length,2);m.close();});
+test('native remote endpoint restricted to loopback',async()=>{const m=createNativeJobs({clientFactory:factory});await assert.rejects(m.request('inspect',{endpoint:'https://example.com'}));m.close();});
+test('native job compare, re-open panel state, export',async()=>{const m=createNativeJobs({clientFactory:factory});const {id}=await m.request('start',{endpoint:'http://localhost:8080',kind:'compare',config});assert.equal((await m.request('session')).activeJob,id);const r=await waitJob(m,id);assert.equal(r.state,'done');assert.equal(r.result.runs[1].text,'adjusted');assert.equal(r.result.globalStateUnchanged,true);assert.match((await m.request('report',{id})).html,/LoRA Lab/);m.close();});
+test('concurrent native job rejected',async()=>{const m=createNativeJobs({clientFactory:factory});await m.request('start',{endpoint:'http://localhost:8080',kind:'compare',config});await assert.rejects(m.request('start',{endpoint:'http://localhost:8080',kind:'compare',config}),/running/);m.close();});
+test('cancel native job',async()=>{const m=createNativeJobs({clientFactory:factory});const {id}=await m.request('start',{endpoint:'http://localhost:8080',kind:'compare',config});await m.request('cancel',{id});assert.equal((await waitJob(m,id)).state,'cancelled');m.close();});
+test('invalid native configuration fails without inference',async()=>{const m=createNativeJobs({clientFactory:factory});const {id}=await m.request('start',{endpoint:'http://localhost:8080',kind:'compare',config:{}});assert.equal((await waitJob(m,id)).state,'error');m.close();});
+test('closed manager cannot launch jobs',async()=>{const m=createNativeJobs({clientFactory:factory});m.close();await assert.rejects(m.request('session'),/disposed/);});
+test('unknown actions excluded and example loads',async()=>{const m=createNativeJobs({clientFactory:factory});await assert.rejects(m.request('untrusted'));assert.ok((await m.request('example')).trainCases.length);m.close();});

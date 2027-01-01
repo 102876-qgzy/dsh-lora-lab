@@ -1,0 +1,16 @@
+{
+ "seed":42,"maxTokens":32,"repeats":1,
+ "variants":[
+ {"name":"baseline","lora":[]},
+ {"name":"Git 0.5","lora":[{"id":0,"scale":0.5}]},
+ {"name":"Git 1.0","lora":[{"id":0,"scale":1}]},
+ {"name":"ImageMagick 1.0","lora":[{"id":1,"scale":1}]},
+ {"name":"mixed 0.5 + 0.5","lora":[{"id":0,"scale":0.5},{"id":1,"scale":0.5}]}
+ ],
+ "cases":[
+ {"id":"git-status","mode":"chat","messages":[{"role":"system","content":"You translate natural language into a single Git command. Output only the command."},{"role":"user","content":"Show the current working tree status."}],"expect":{"type":"exact","value":"git status"}},
+ {"id":"image-info","mode":"chat","messages":[{"role":"system","content":"You translate natural language into a single ImageMagick command. Output only the command."},{"role":"user","content":"Show information about photo.png."}],"expect":{"type":"contains","value":"identify"}},
+ {"id":"tool-sample","mode":"chat","messages":[{"role":"user","content":"Use the lookup_color tool to look up blue. Do not answer directly."}],"tools":[{"type":"function","function":{"name":"lookup_color","description":"Look up a named color","parameters":{"type":"object","properties":{"name":{"type":"string"}},"required":["name"],"additionalProperties":false}}}],"expect":{"type":"tool","name":"lookup_color","arguments":{"name":"blue"}}},
+ {"id":"completion-observe","prompt":"The capital of France is","expect":{"type":"observe"}}
+ ]
+}

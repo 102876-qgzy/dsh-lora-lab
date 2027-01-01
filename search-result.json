@@ -1,0 +1,3692 @@
+{
+  "schemaVersion": 2,
+  "kind": "lora-weight-search",
+  "createdAt": "2027-01-01T13:35:33.120Z",
+  "configHash": "4921902e222abd5aa08bf7b1a8e2750d5df09e93b5948b53c880b27adcb53508",
+  "config": {
+    "axes": [
+      {
+        "id": 0,
+        "scales": [
+          0,
+          0.5,
+          1
+        ]
+      },
+      {
+        "id": 1,
+        "scales": [
+          0,
+          0.5,
+          1
+        ]
+      }
+    ],
+    "method": "grid",
+    "beamWidth": 3,
+    "maxGenerations": 54,
+    "seed": 42,
+    "validationSeed": 139,
+    "maxTokens": 24,
+    "repeats": 1,
+    "trainCases": [
+      {
+        "id": "train-git-status",
+        "mode": "chat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Translate the user's request into one Git command. Output only the command."
+          },
+          {
+            "role": "user",
+            "content": "Show current working tree status."
+          }
+        ],
+        "tools": [],
+        "expect": {
+          "type": "exact",
+          "value": "git status"
+        }
+      },
+      {
+        "id": "train-image-info",
+        "mode": "chat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Translate the user's request into one ImageMagick command. Output only the command."
+          },
+          {
+            "role": "user",
+            "content": "Identify the format and dimensions of image.png."
+          }
+        ],
+        "tools": [],
+        "expect": {
+          "type": "contains",
+          "value": "identify"
+        }
+      },
+      {
+        "id": "train-tool-call",
+        "mode": "chat",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use lookup_color to look up blue. Do not answer directly."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup_color",
+              "description": "Look up a named color",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "expect": {
+          "type": "tool",
+          "name": "lookup_color",
+          "arguments": {
+            "name": "blue"
+          }
+        }
+      }
+    ],
+    "validationCases": [
+      {
+        "id": "validation-git-branch",
+        "mode": "chat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Translate the user's request into one Git command. Output only the command."
+          },
+          {
+            "role": "user",
+            "content": "List local Git branches."
+          }
+        ],
+        "tools": [],
+        "expect": {
+          "type": "exact",
+          "value": "git branch"
+        }
+      },
+      {
+        "id": "validation-image-resize",
+        "mode": "chat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Translate the user's request into one ImageMagick command. Output only the command."
+          },
+          {
+            "role": "user",
+            "content": "Resize input.png to 50% and save as output.png."
+          }
+        ],
+        "tools": [],
+        "expect": {
+          "type": "contains",
+          "value": "-resize 50%"
+        }
+      },
+      {
+        "id": "validation-tool-call",
+        "mode": "chat",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Call the get_temperature tool for London. Do not answer directly."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_temperature",
+              "description": "Get the temperature for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "expect": {
+          "type": "tool",
+          "name": "get_temperature",
+          "arguments": {
+            "city": "London"
+          }
+        }
+      }
+    ],
+    "gridSize": 9,
+    "trainLimit": 13,
+    "reservedValidationGenerations": 15
+  },
+  "serverBefore": {
+    "model": "qwen.gguf",
+    "modelFile": "qwen.gguf",
+    "build": "b13880-2836c22f3",
+    "adapters": [
+      {
+        "id": 0,
+        "name": "git.gguf",
+        "scale": 1
+      },
+      {
+        "id": 1,
+        "name": "imagemagick.gguf",
+        "scale": 1
+      }
+    ]
+  },
+  "serverAfter": {
+    "model": "qwen.gguf",
+    "modelFile": "qwen.gguf",
+    "build": "b13880-2836c22f3",
+    "adapters": [
+      {
+        "id": 0,
+        "name": "git.gguf",
+        "scale": 1
+      },
+      {
+        "id": 1,
+        "name": "imagemagick.gguf",
+        "scale": 1
+      }
+    ]
+  },
+  "globalStateUnchanged": true,
+  "valid": true,
+  "method": "grid",
+  "searchSpace": 9,
+  "trainCandidates": 9,
+  "validationCandidates": 4,
+  "generations": 39,
+  "budget": 54,
+  "stopReason": "grid-exhausted",
+  "trainingWinner": {
+    "candidateId": "candidate-1",
+    "weights": [
+      0,
+      0
+    ],
+    "phase": "train",
+    "valid": true,
+    "runs": 3,
+    "errors": 0,
+    "passed": 3,
+    "score": 1,
+    "latencyMs": 2988.3333333333335,
+    "tokensPerSecond": 18.49760867654193,
+    "observations": [
+      {
+        "case": "train-git-status",
+        "variant": "candidate-1",
+        "repeat": 0,
+        "seed": 42,
+        "text": "git status",
+        "toolCalls": [],
+        "pass": true,
+        "latencyMs": 3399,
+        "tokens": 3,
+        "tokensPerSecond": 1.6252802592647069,
+        "firstTokenEvidence": {
+          "id": 12882,
+          "token": "git",
+          "bytes": [
+            103,
+            105,
+            116
+          ],
+          "logprob": -0.1561480015516281,
+          "top_logprobs": [
+            {
+              "id": 12882,
+              "token": "git",
+              "bytes": [
+                103,
+                105,
+                116
+              ],
+              "logprob": -0.1561480015516281
+            },
+            {
+              "id": 63,
+              "token": "`",
+              "bytes": [
+                96
+              ],
+              "logprob": -2.737330436706543
+            },
+            {
+              "id": 9344,
+              "token": "tree",
+              "bytes": [
+                116,
+                114,
+                101,
+                101
+              ],
+              "logprob": -3.0994749069213867
+            }
+          ]
+        },
+        "finishReason": "stop"
+      },
+      {
+        "case": "train-image-info",
+        "variant": "candidate-1",
+        "repeat": 0,
+        "seed": 42,
+        "text": "identify  image.png",
+        "toolCalls": [],
+        "pass": true,
+        "latencyMs": 318,
+        "tokens": 5,
+        "tokensPerSecond": 43.63049335180357,
+        "firstTokenEvidence": {
+          "id": 80396,
+          "token": "identify",
+          "bytes": [
+            105,
+            100,
+            101,
+            110,
+            116,
+            105,
+            102,
+            121
+          ],
+          "logprob": -0.8854519128799438,
+          "top_logprobs": [
+            {
+              "id": 80396,
+              "token": "identify",
+              "bytes": [
+                105,
+                100,
+                101,
+                110,
+                116,
+                105,
+                102,
+                121
+              ],
+              "logprob": -0.8854519128799438
+            },
+            {
+              "id": 14166,
+              "token": "convert",
+              "bytes": [
+                99,
+                111,
+                110,
+                118,
+                101,
+                114,
+                116
+              ],
+              "logprob": -1.4525009393692017
+            },
+            {
+              "id": 63,
+              "token": "`",
+              "bytes": [
+                96
+              ],
+              "logprob": -2.1637914180755615
+            }
+          ]
+        },
+        "finishReason": "stop"
+      },
+      {
+        "case": "train-tool-call",
+        "variant": "candidate-1",
+        "repeat": 0,
+        "seed": 42,
+        "text": "",
+        "toolCalls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup_color",
+              "arguments": "{\"name\": \"blue\"}"
+            },
+            "id": "gTlumYvhJukOpQTFy16eVAY2Ux3gl5F3"
+          }
+        ],
+        "pass": true,
+        "latencyMs": 5248,
+        "tokens": 20,
+        "tokensPerSecond": 10.237052418557512,
+        "firstTokenEvidence": {
+          "id": 151657,
+          "token": "<tool_call>",
+          "bytes": [
+            60,
+            116,
+            111,
+            111,
+            108,
+            95,
+            99,
+            97,
+            108,
+            108,
+            62
+          ],
+          "logprob": -0.04407139867544174,
+          "top_logprobs": [
+            {
+              "id": 151657,
+              "token": "<tool_call>",
+              "bytes": [
+                60,
+                116,
+                111,
+                111,
+                108,
+                95,
+                99,
+                97,
+                108,
+                108,
+                62
+              ],
+              "logprob": -0.04407139867544174
+            },
+            {
+              "id": 64330,
+              "token": "BLUE",
+              "bytes": [
+                66,
+                76,
+                85,
+                69
+              ],
+              "logprob": -5.318569183349609
+            },
+            {
+              "id": 10331,
+              "token": "Blue",
+              "bytes": [
+                66,
+                108,
+                117,
+                101
+              ],
+              "logprob": -5.537275314331055
+            }
+          ]
+        },
+        "finishReason": "tool_calls"
+      }
+    ]
+  },
+  "trainingBaseline": {
+    "candidateId": "candidate-1",
+    "weights": [
+      0,
+      0
+    ],
+    "phase": "train",
+    "valid": true,
+    "runs": 3,
+    "errors": 0,
+    "passed": 3,
+    "score": 1,
+    "latencyMs": 2988.3333333333335,
+    "tokensPerSecond": 18.49760867654193,
+    "observations": [
+      {
+        "case": "train-git-status",
+        "variant": "candidate-1",
+        "repeat": 0,
+        "seed": 42,
+        "text": "git status",
+        "toolCalls": [],
+        "pass": true,
+        "latencyMs": 3399,
+        "tokens": 3,
+        "tokensPerSecond": 1.6252802592647069,
+        "firstTokenEvidence": {
+          "id": 12882,
+          "token": "git",
+          "bytes": [
+            103,
+            105,
+            116
+          ],
+          "logprob": -0.1561480015516281,
+          "top_logprobs": [
+            {
+              "id": 12882,
+              "token": "git",
+              "bytes": [
+                103,
+                105,
+                116
+              ],
+              "logprob": -0.1561480015516281
+            },
+            {
+              "id": 63,
+              "token": "`",
+              "bytes": [
+                96
+              ],
+              "logprob": -2.737330436706543
+            },
+            {
+              "id": 9344,
+              "token": "tree",
+              "bytes": [
+                116,
+                114,
+                101,
+                101
+              ],
+              "logprob": -3.0994749069213867
+            }
+          ]
+        },
+        "finishReason": "stop"
+      },
+      {
+        "case": "train-image-info",
+        "variant": "candidate-1",
+        "repeat": 0,
+        "seed": 42,
+        "text": "identify  image.png",
+        "toolCalls": [],
+        "pass": true,
+        "latencyMs": 318,
+        "tokens": 5,
+        "tokensPerSecond": 43.63049335180357,
+        "firstTokenEvidence": {
+          "id": 80396,
+          "token": "identify",
+          "bytes": [
+            105,
+            100,
+            101,
+            110,
+            116,
+            105,
+            102,
+            121
+          ],
+          "logprob": -0.8854519128799438,
+          "top_logprobs": [
+            {
+              "id": 80396,
+              "token": "identify",
+              "bytes": [
+                105,
+                100,
+                101,
+                110,
+                116,
+                105,
+                102,
+                121
+              ],
+              "logprob": -0.8854519128799438
+            },
+            {
+              "id": 14166,
+              "token": "convert",
+              "bytes": [
+                99,
+                111,
+                110,
+                118,
+                101,
+                114,
+                116
+              ],
+              "logprob": -1.4525009393692017
+            },
+            {
+              "id": 63,
+              "token": "`",
+              "bytes": [
+                96
+              ],
+              "logprob": -2.1637914180755615
+            }
+          ]
+        },
+        "finishReason": "stop"
+      },
+      {
+        "case": "train-tool-call",
+        "variant": "candidate-1",
+        "repeat": 0,
+        "seed": 42,
+        "text": "",
+        "toolCalls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup_color",
+              "arguments": "{\"name\": \"blue\"}"
+            },
+            "id": "gTlumYvhJukOpQTFy16eVAY2Ux3gl5F3"
+          }
+        ],
+        "pass": true,
+        "latencyMs": 5248,
+        "tokens": 20,
+        "tokensPerSecond": 10.237052418557512,
+        "firstTokenEvidence": {
+          "id": 151657,
+          "token": "<tool_call>",
+          "bytes": [
+            60,
+            116,
+            111,
+            111,
+            108,
+            95,
+            99,
+            97,
+            108,
+            108,
+            62
+          ],
+          "logprob": -0.04407139867544174,
+          "top_logprobs": [
+            {
+              "id": 151657,
+              "token": "<tool_call>",
+              "bytes": [
+                60,
+                116,
+                111,
+                111,
+                108,
+                95,
+                99,
+                97,
+                108,
+                108,
+                62
+              ],
+              "logprob": -0.04407139867544174
+            },
+            {
+              "id": 64330,
+              "token": "BLUE",
+              "bytes": [
+                66,
+                76,
+                85,
+                69
+              ],
+              "logprob": -5.318569183349609
+            },
+            {
+              "id": 10331,
+              "token": "Blue",
+              "bytes": [
+                66,
+                108,
+                117,
+                101
+              ],
+              "logprob": -5.537275314331055
+            }
+          ]
+        },
+        "finishReason": "tool_calls"
+      }
+    ]
+  },
+  "validationWinner": {
+    "candidateId": "candidate-10",
+    "weights": [
+      0,
+      0
+    ],
+    "phase": "validation",
+    "valid": true,
+    "runs": 3,
+    "errors": 0,
+    "passed": 3,
+    "score": 1,
+    "latencyMs": 1394,
+    "tokensPerSecond": 20.126687021519448,
+    "observations": [
+      {
+        "case": "validation-git-branch",
+        "variant": "candidate-10",
+        "repeat": 0,
+        "seed": 139,
+        "text": "git branch",
+        "toolCalls": [],
+        "pass": true,
+        "latencyMs": 576,
+        "tokens": 3,
+        "tokensPerSecond": 9.983128512813346,
+        "firstTokenEvidence": {
+          "id": 12882,
+          "token": "git",
+          "bytes": [
+            103,
+            105,
+            116
+          ],
+          "logprob": -0.35835134983062744,
+          "top_logprobs": [
+            {
+              "id": 12882,
+              "token": "git",
+              "bytes": [
+                103,
+                105,
+                116
+              ],
+              "logprob": -0.35835134983062744
+            },
+            {
+              "id": 63,
+              "token": "`",
+              "bytes": [
+                96
+              ],
+              "logprob": -1.244932770729065
+            },
+            {
+              "id": 16345,
+              "token": " git",
+              "bytes": [
+                32,
+                103,
+                105,
+                116
+              ],
+              "logprob": -5.941500186920166
+            }
+          ]
+        },
+        "finishReason": "stop"
+      },
+      {
+        "case": "validation-image-resize",
+        "variant": "candidate-10",
+        "repeat": 0,
+        "seed": 139,
+        "text": "convert input.png -resize 50% output.png",
+        "toolCalls": [],
+        "pass": true,
+        "latencyMs": 2219,
+        "tokens": 12,
+        "tokensPerSecond": 13.510891006413988,
+        "firstTokenEvidence": {
+          "id": 14166,
+          "token": "convert",
+          "bytes": [
+            99,
+            111,
+            110,
+            118,
+            101,
+            114,
+            116
+          ],
+          "logprob": -0.5452296733856201,
+          "top_logprobs": [
+            {
+              "id": 14166,
+              "token": "convert",
+              "bytes": [
+                99,
+                111,
+                110,
+                118,
+                101,
+                114,
+                116
+              ],
+              "logprob": -0.5452296733856201
+            },
+            {
+              "id": 17347,
+              "token": "resize",
+              "bytes": [
+                114,
+                101,
+                115,
+                105,
+                122,
+                101
+              ],
+              "logprob": -2.3563544750213623
+            },
+            {
+              "id": 318,
+              "token": "im",
+              "bytes": [
+                105,
+                109
+              ],
+              "logprob": -2.639714002609253
+            }
+          ]
+        },
+        "finishReason": "stop"
+      },
+      {
+        "case": "validation-tool-call",
+        "variant": "candidate-10",
+        "repeat": 0,
+        "seed": 139,
+        "text": "",
+        "toolCalls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_temperature",
+              "arguments": "{\"city\": \"London\"}"
+            },
+            "id": "9Fd7V3k9hsBER7GIEBmjiWnC4Ma5qjj2"
+          }
+        ],
+        "pass": true,
+        "latencyMs": 1387,
+        "tokens": 20,
+        "tokensPerSecond": 36.886041545331004,
+        "firstTokenEvidence": {
+          "id": 151657,
+          "token": "<tool_call>",
+          "bytes": [
+            60,
+            116,
+            111,
+            111,
+            108,
+            95,
+            99,
+            97,
+            108,
+            108,
+            62
+          ],
+          "logprob": -0.01622670143842697,
+          "top_logprobs": [
+            {
+              "id": 151657,
+              "token": "<tool_call>",
+              "bytes": [
+                60,
+                116,
+                111,
+                111,
+                108,
+                95,
+                99,
+                97,
+                108,
+                108,
+                62
+              ],
+              "logprob": -0.01622670143842697
+            },
+            {
+              "id": 151645,
+              "token": "",
+              "bytes": [],
+              "logprob": -6.888854026794434
+            },
+            {
+              "id": 40690,
+              "token": "Temperature",
+              "bytes": [
+                84,
+                101,
+                109,
+                112,
+                101,
+                114,
+                97,
+                116,
+                117,
+                114,
+                101
+              ],
+              "logprob": -7.373805046081543
+            }
+          ]
+        },
+        "finishReason": "tool_calls"
+      }
+    ]
+  },
+  "validationBaseline": {
+    "candidateId": "candidate-10",
+    "weights": [
+      0,
+      0
+    ],
+    "phase": "validation",
+    "valid": true,
+    "runs": 3,
+    "errors": 0,
+    "passed": 3,
+    "score": 1,
+    "latencyMs": 1394,
+    "tokensPerSecond": 20.126687021519448,
+    "observations": [
+      {
+        "case": "validation-git-branch",
+        "variant": "candidate-10",
+        "repeat": 0,
+        "seed": 139,
+        "text": "git branch",
+        "toolCalls": [],
+        "pass": true,
+        "latencyMs": 576,
+        "tokens": 3,
+        "tokensPerSecond": 9.983128512813346,
+        "firstTokenEvidence": {
+          "id": 12882,
+          "token": "git",
+          "bytes": [
+            103,
+            105,
+            116
+          ],
+          "logprob": -0.35835134983062744,
+          "top_logprobs": [
+            {
+              "id": 12882,
+              "token": "git",
+              "bytes": [
+                103,
+                105,
+                116
+              ],
+              "logprob": -0.35835134983062744
+            },
+            {
+              "id": 63,
+              "token": "`",
+              "bytes": [
+                96
+              ],
+              "logprob": -1.244932770729065
+            },
+            {
+              "id": 16345,
+              "token": " git",
+              "bytes": [
+                32,
+                103,
+                105,
+                116
+              ],
+              "logprob": -5.941500186920166
+            }
+          ]
+        },
+        "finishReason": "stop"
+      },
+      {
+        "case": "validation-image-resize",
+        "variant": "candidate-10",
+        "repeat": 0,
+        "seed": 139,
+        "text": "convert input.png -resize 50% output.png",
+        "toolCalls": [],
+        "pass": true,
+        "latencyMs": 2219,
+        "tokens": 12,
+        "tokensPerSecond": 13.510891006413988,
+        "firstTokenEvidence": {
+          "id": 14166,
+          "token": "convert",
+          "bytes": [
+            99,
+            111,
+            110,
+            118,
+            101,
+            114,
+            116
+          ],
+          "logprob": -0.5452296733856201,
+          "top_logprobs": [
+            {
+              "id": 14166,
+              "token": "convert",
+              "bytes": [
+                99,
+                111,
+                110,
+                118,
+                101,
+                114,
+                116
+              ],
+              "logprob": -0.5452296733856201
+            },
+            {
+              "id": 17347,
+              "token": "resize",
+              "bytes": [
+                114,
+                101,
+                115,
+                105,
+                122,
+                101
+              ],
+              "logprob": -2.3563544750213623
+            },
+            {
+              "id": 318,
+              "token": "im",
+              "bytes": [
+                105,
+                109
+              ],
+              "logprob": -2.639714002609253
+            }
+          ]
+        },
+        "finishReason": "stop"
+      },
+      {
+        "case": "validation-tool-call",
+        "variant": "candidate-10",
+        "repeat": 0,
+        "seed": 139,
+        "text": "",
+        "toolCalls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_temperature",
+              "arguments": "{\"city\": \"London\"}"
+            },
+            "id": "9Fd7V3k9hsBER7GIEBmjiWnC4Ma5qjj2"
+          }
+        ],
+        "pass": true,
+        "latencyMs": 1387,
+        "tokens": 20,
+        "tokensPerSecond": 36.886041545331004,
+        "firstTokenEvidence": {
+          "id": 151657,
+          "token": "<tool_call>",
+          "bytes": [
+            60,
+            116,
+            111,
+            111,
+            108,
+            95,
+            99,
+            97,
+            108,
+            108,
+            62
+          ],
+          "logprob": -0.01622670143842697,
+          "top_logprobs": [
+            {
+              "id": 151657,
+              "token": "<tool_call>",
+              "bytes": [
+                60,
+                116,
+                111,
+                111,
+                108,
+                95,
+                99,
+                97,
+                108,
+                108,
+                62
+              ],
+              "logprob": -0.01622670143842697
+            },
+            {
+              "id": 151645,
+              "token": "",
+              "bytes": [],
+              "logprob": -6.888854026794434
+            },
+            {
+              "id": 40690,
+              "token": "Temperature",
+              "bytes": [
+                84,
+                101,
+                109,
+                112,
+                101,
+                114,
+                97,
+                116,
+                117,
+                114,
+                101
+              ],
+              "logprob": -7.373805046081543
+            }
+          ]
+        },
+        "finishReason": "tool_calls"
+      }
+    ]
+  },
+  "recommendation": {
+    "status": "retain-baseline",
+    "weights": [
+      0,
+      0
+    ],
+    "validationDelta": 0
+  },
+  "interactionAnchors": [
+    0.5,
+    0.5
+  ],
+  "interactions": [
+    {
+      "adapterA": 0,
+      "adapterB": 1,
+      "scaleA": 0.5,
+      "scaleB": 0.5,
+      "samples": 3,
+      "baseline": 1,
+      "singleA": 0.3333333333333333,
+      "singleB": 0.3333333333333333,
+      "pair": 0.3333333333333333,
+      "interaction": 0.6666666666666666,
+      "pairVsBestSingleton": 0,
+      "positiveCases": 2,
+      "negativeCases": 0,
+      "classification": "mixed"
+    }
+  ],
+  "training": [
+    {
+      "candidateId": "candidate-1",
+      "weights": [
+        0,
+        0
+      ],
+      "phase": "train",
+      "valid": true,
+      "runs": 3,
+      "errors": 0,
+      "passed": 3,
+      "score": 1,
+      "latencyMs": 2988.3333333333335,
+      "tokensPerSecond": 18.49760867654193,
+      "observations": [
+        {
+          "case": "train-git-status",
+          "variant": "candidate-1",
+          "repeat": 0,
+          "seed": 42,
+          "text": "git status",
+          "toolCalls": [],
+          "pass": true,
+          "latencyMs": 3399,
+          "tokens": 3,
+          "tokensPerSecond": 1.6252802592647069,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -0.1561480015516281,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -0.1561480015516281
+              },
+              {
+                "id": 63,
+                "token": "`",
+                "bytes": [
+                  96
+                ],
+                "logprob": -2.737330436706543
+              },
+              {
+                "id": 9344,
+                "token": "tree",
+                "bytes": [
+                  116,
+                  114,
+                  101,
+                  101
+                ],
+                "logprob": -3.0994749069213867
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-image-info",
+          "variant": "candidate-1",
+          "repeat": 0,
+          "seed": 42,
+          "text": "identify  image.png",
+          "toolCalls": [],
+          "pass": true,
+          "latencyMs": 318,
+          "tokens": 5,
+          "tokensPerSecond": 43.63049335180357,
+          "firstTokenEvidence": {
+            "id": 80396,
+            "token": "identify",
+            "bytes": [
+              105,
+              100,
+              101,
+              110,
+              116,
+              105,
+              102,
+              121
+            ],
+            "logprob": -0.8854519128799438,
+            "top_logprobs": [
+              {
+                "id": 80396,
+                "token": "identify",
+                "bytes": [
+                  105,
+                  100,
+                  101,
+                  110,
+                  116,
+                  105,
+                  102,
+                  121
+                ],
+                "logprob": -0.8854519128799438
+              },
+              {
+                "id": 14166,
+                "token": "convert",
+                "bytes": [
+                  99,
+                  111,
+                  110,
+                  118,
+                  101,
+                  114,
+                  116
+                ],
+                "logprob": -1.4525009393692017
+              },
+              {
+                "id": 63,
+                "token": "`",
+                "bytes": [
+                  96
+                ],
+                "logprob": -2.1637914180755615
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-tool-call",
+          "variant": "candidate-1",
+          "repeat": 0,
+          "seed": 42,
+          "text": "",
+          "toolCalls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup_color",
+                "arguments": "{\"name\": \"blue\"}"
+              },
+              "id": "gTlumYvhJukOpQTFy16eVAY2Ux3gl5F3"
+            }
+          ],
+          "pass": true,
+          "latencyMs": 5248,
+          "tokens": 20,
+          "tokensPerSecond": 10.237052418557512,
+          "firstTokenEvidence": {
+            "id": 151657,
+            "token": "<tool_call>",
+            "bytes": [
+              60,
+              116,
+              111,
+              111,
+              108,
+              95,
+              99,
+              97,
+              108,
+              108,
+              62
+            ],
+            "logprob": -0.04407139867544174,
+            "top_logprobs": [
+              {
+                "id": 151657,
+                "token": "<tool_call>",
+                "bytes": [
+                  60,
+                  116,
+                  111,
+                  111,
+                  108,
+                  95,
+                  99,
+                  97,
+                  108,
+                  108,
+                  62
+                ],
+                "logprob": -0.04407139867544174
+              },
+              {
+                "id": 64330,
+                "token": "BLUE",
+                "bytes": [
+                  66,
+                  76,
+                  85,
+                  69
+                ],
+                "logprob": -5.318569183349609
+              },
+              {
+                "id": 10331,
+                "token": "Blue",
+                "bytes": [
+                  66,
+                  108,
+                  117,
+                  101
+                ],
+                "logprob": -5.537275314331055
+              }
+            ]
+          },
+          "finishReason": "tool_calls"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-2",
+      "weights": [
+        0.5,
+        0
+      ],
+      "phase": "train",
+      "valid": true,
+      "runs": 3,
+      "errors": 0,
+      "passed": 1,
+      "score": 0.3333333333333333,
+      "latencyMs": 1326.3333333333333,
+      "tokensPerSecond": 24.534398505666747,
+      "observations": [
+        {
+          "case": "train-git-status",
+          "variant": "candidate-2",
+          "repeat": 0,
+          "seed": 42,
+          "text": "git status",
+          "toolCalls": [],
+          "pass": true,
+          "latencyMs": 975,
+          "tokens": 3,
+          "tokensPerSecond": 11.773709307117207,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -0.00010586345160845667,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -0.00010586345160845667
+              },
+              {
+                "id": 16345,
+                "token": " git",
+                "bytes": [
+                  32,
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -9.592486381530762
+              },
+              {
+                "id": 46562,
+                "token": "Git",
+                "bytes": [
+                  71,
+                  105,
+                  116
+                ],
+                "logprob": -10.601515769958496
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-image-info",
+          "variant": "candidate-2",
+          "repeat": 0,
+          "seed": 42,
+          "text": "git diff --format \"image.png\"",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 867,
+          "tokens": 9,
+          "tokensPerSecond": 26.24293081051292,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -0.8239266276359558,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -0.8239266276359558
+              },
+              {
+                "id": 1805,
+                "token": "image",
+                "bytes": [
+                  105,
+                  109,
+                  97,
+                  103,
+                  101
+                ],
+                "logprob": -2.2360341548919678
+              },
+              {
+                "id": 1906,
+                "token": "Image",
+                "bytes": [
+                  73,
+                  109,
+                  97,
+                  103,
+                  101
+                ],
+                "logprob": -2.4248712062835693
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-tool-call",
+          "variant": "candidate-2",
+          "repeat": 0,
+          "seed": 42,
+          "text": "git pull",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 2137,
+          "tokens": 3,
+          "tokensPerSecond": 35.58655539937012,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -2.127046585083008,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -2.127046585083008
+              },
+              {
+                "id": 2979,
+                "token": "{{",
+                "bytes": [
+                  123,
+                  123
+                ],
+                "logprob": -2.733907461166382
+              },
+              {
+                "id": 785,
+                "token": "The",
+                "bytes": [
+                  84,
+                  104,
+                  101
+                ],
+                "logprob": -3.374713897705078
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-6",
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "phase": "train",
+      "valid": true,
+      "runs": 3,
+      "errors": 0,
+      "passed": 1,
+      "score": 0.3333333333333333,
+      "latencyMs": 1360,
+      "tokensPerSecond": 15.967903384200312,
+      "observations": [
+        {
+          "case": "train-git-status",
+          "variant": "candidate-6",
+          "repeat": 0,
+          "seed": 42,
+          "text": "git status",
+          "toolCalls": [],
+          "pass": true,
+          "latencyMs": 503,
+          "tokens": 3,
+          "tokensPerSecond": 15.620850711529751,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -0.0015945624327287078,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -0.0015945624327287078
+              },
+              {
+                "id": 46562,
+                "token": "Git",
+                "bytes": [
+                  71,
+                  105,
+                  116
+                ],
+                "logprob": -7.323579788208008
+              },
+              {
+                "id": 16345,
+                "token": " git",
+                "bytes": [
+                  32,
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -8.559825897216797
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-image-info",
+          "variant": "candidate-6",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick image.png -format 20x20 image.png",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 1505,
+          "tokens": 15,
+          "tokensPerSecond": 16.262712504283485,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.01808883808553219,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.01808883808553219
+              },
+              {
+                "id": 1805,
+                "token": "image",
+                "bytes": [
+                  105,
+                  109,
+                  97,
+                  103,
+                  101
+                ],
+                "logprob": -6.135127544403076
+              },
+              {
+                "id": 80396,
+                "token": "identify",
+                "bytes": [
+                  105,
+                  100,
+                  101,
+                  110,
+                  116,
+                  105,
+                  102,
+                  121
+                ],
+                "logprob": -6.1373114585876465
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-tool-call",
+          "variant": "candidate-6",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick lookup_color blue",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 2072,
+          "tokens": 6,
+          "tokensPerSecond": 16.020146936787704,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.6412405967712402,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.6412405967712402
+              },
+              {
+                "id": 21020,
+                "token": "lookup",
+                "bytes": [
+                  108,
+                  111,
+                  111,
+                  107,
+                  117,
+                  112
+                ],
+                "logprob": -2.270747661590576
+              },
+              {
+                "id": 7201,
+                "token": "look",
+                "bytes": [
+                  108,
+                  111,
+                  111,
+                  107
+                ],
+                "logprob": -3.4304747581481934
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-4",
+      "weights": [
+        0,
+        0.5
+      ],
+      "phase": "train",
+      "valid": true,
+      "runs": 3,
+      "errors": 0,
+      "passed": 0,
+      "score": 0,
+      "latencyMs": 2525,
+      "tokensPerSecond": 23.61666104633675,
+      "observations": [
+        {
+          "case": "train-git-status",
+          "variant": "candidate-4",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick current working tree status.",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 4750,
+          "tokens": 8,
+          "tokensPerSecond": 3.1832969679551133,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.5682764053344727,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.5682764053344727
+              },
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -1.1924238204956055
+              },
+              {
+                "id": 9878,
+                "token": "stat",
+                "bytes": [
+                  115,
+                  116,
+                  97,
+                  116
+                ],
+                "logprob": -4.440249443054199
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-image-info",
+          "variant": "candidate-4",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick image.png -format png -resize 150x150 image.png",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 877,
+          "tokens": 20,
+          "tokensPerSecond": 31.207859124438873,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.0010143296094611287,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.0010143296094611287
+              },
+              {
+                "id": 32915,
+                "token": "Mag",
+                "bytes": [
+                  77,
+                  97,
+                  103
+                ],
+                "logprob": -7.560708522796631
+              },
+              {
+                "id": 80396,
+                "token": "identify",
+                "bytes": [
+                  105,
+                  100,
+                  101,
+                  110,
+                  116,
+                  105,
+                  102,
+                  121
+                ],
+                "logprob": -8.93124771118164
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-tool-call",
+          "variant": "candidate-4",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick blue -lookup_color blue -format png",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 1948,
+          "tokens": 11,
+          "tokensPerSecond": 36.45882704661626,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.9244822859764099,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.9244822859764099
+              },
+              {
+                "id": 21020,
+                "token": "lookup",
+                "bytes": [
+                  108,
+                  111,
+                  111,
+                  107,
+                  117,
+                  112
+                ],
+                "logprob": -1.5636099576950073
+              },
+              {
+                "id": 12203,
+                "token": "blue",
+                "bytes": [
+                  98,
+                  108,
+                  117,
+                  101
+                ],
+                "logprob": -3.6545865535736084
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-5",
+      "weights": [
+        0,
+        1
+      ],
+      "phase": "train",
+      "valid": true,
+      "runs": 3,
+      "errors": 0,
+      "passed": 0,
+      "score": 0,
+      "latencyMs": 1529.6666666666667,
+      "tokensPerSecond": 24.695521749351357,
+      "observations": [
+        {
+          "case": "train-git-status",
+          "variant": "candidate-5",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick input.jpg -status output.jpg",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 1432,
+          "tokens": 9,
+          "tokensPerSecond": 11.32239966938593,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.010967936366796494,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.010967936366796494
+              },
+              {
+                "id": 81145,
+                "token": "unsupported",
+                "bytes": [
+                  117,
+                  110,
+                  115,
+                  117,
+                  112,
+                  112,
+                  111,
+                  114,
+                  116,
+                  101,
+                  100
+                ],
+                "logprob": -5.340652942657471
+              },
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -6.582193851470947
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-image-info",
+          "variant": "candidate-5",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick image.png -thumbnail 150x150 output.jpg",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 633,
+          "tokens": 17,
+          "tokensPerSecond": 41.25955094136244,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.00041093924664892256,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.00041093924664892256
+              },
+              {
+                "id": 32915,
+                "token": "Mag",
+                "bytes": [
+                  77,
+                  97,
+                  103
+                ],
+                "logprob": -7.94205379486084
+              },
+              {
+                "id": 90676,
+                "token": ".mag",
+                "bytes": [
+                  46,
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -12.592799186706543
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-tool-call",
+          "variant": "candidate-5",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick input blue -lookup blue -100,500 output.jpg",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 2524,
+          "tokens": 18,
+          "tokensPerSecond": 21.5046146373057,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.03389504551887512,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.03389504551887512
+              },
+              {
+                "id": 81145,
+                "token": "unsupported",
+                "bytes": [
+                  117,
+                  110,
+                  115,
+                  117,
+                  112,
+                  112,
+                  111,
+                  114,
+                  116,
+                  101,
+                  100
+                ],
+                "logprob": -4.829278469085693
+              },
+              {
+                "id": 32915,
+                "token": "Mag",
+                "bytes": [
+                  77,
+                  97,
+                  103
+                ],
+                "logprob": -6.485462665557861
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-3",
+      "weights": [
+        1,
+        0
+      ],
+      "phase": "train",
+      "valid": true,
+      "runs": 3,
+      "errors": 0,
+      "passed": 0,
+      "score": 0,
+      "latencyMs": 784.3333333333334,
+      "tokensPerSecond": 29.911780776313986,
+      "observations": [
+        {
+          "case": "train-git-status",
+          "variant": "candidate-3",
+          "repeat": 0,
+          "seed": 42,
+          "text": "git status -sb",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 894,
+          "tokens": 5,
+          "tokensPerSecond": 12.17448471493444,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -0.00010479045886313543,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -0.00010479045886313543
+              },
+              {
+                "id": 16345,
+                "token": " git",
+                "bytes": [
+                  32,
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -9.85914421081543
+              },
+              {
+                "id": 46562,
+                "token": "Git",
+                "bytes": [
+                  71,
+                  105,
+                  116
+                ],
+                "logprob": -10.252180099487305
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-image-info",
+          "variant": "candidate-3",
+          "repeat": 0,
+          "seed": 42,
+          "text": "git format --image=image.png",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 400,
+          "tokens": 7,
+          "tokensPerSecond": 38.48003848003847,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -0.04613402113318443,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -0.04613402113318443
+              },
+              {
+                "id": 1805,
+                "token": "image",
+                "bytes": [
+                  105,
+                  109,
+                  97,
+                  103,
+                  101
+                ],
+                "logprob": -4.379342079162598
+              },
+              {
+                "id": 1906,
+                "token": "Image",
+                "bytes": [
+                  73,
+                  109,
+                  97,
+                  103,
+                  101
+                ],
+                "logprob": -5.203879356384277
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-tool-call",
+          "variant": "candidate-3",
+          "repeat": 0,
+          "seed": 42,
+          "text": "git pull",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 1059,
+          "tokens": 3,
+          "tokensPerSecond": 39.080819133969044,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -0.716378390789032,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -0.716378390789032
+              },
+              {
+                "id": 12669,
+                "token": "python",
+                "bytes": [
+                  112,
+                  121,
+                  116,
+                  104,
+                  111,
+                  110
+                ],
+                "logprob": -2.593228578567505
+              },
+              {
+                "id": 21020,
+                "token": "lookup",
+                "bytes": [
+                  108,
+                  111,
+                  111,
+                  107,
+                  117,
+                  112
+                ],
+                "logprob": -2.917630434036255
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-7",
+      "weights": [
+        0.5,
+        1
+      ],
+      "phase": "train",
+      "valid": true,
+      "runs": 3,
+      "errors": 0,
+      "passed": 0,
+      "score": 0,
+      "latencyMs": 2083.3333333333335,
+      "tokensPerSecond": 16.580646223309518,
+      "observations": [
+        {
+          "case": "train-git-status",
+          "variant": "candidate-7",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick status 100% 100% final.jpg",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 1990,
+          "tokens": 16,
+          "tokensPerSecond": 9.679024199496304,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.181010439991951,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.181010439991951
+              },
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -1.8695060014724731
+              },
+              {
+                "id": 46562,
+                "token": "Git",
+                "bytes": [
+                  71,
+                  105,
+                  116
+                ],
+                "logprob": -6.413323402404785
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-image-info",
+          "variant": "candidate-7",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick image.png -format 3x100000000000000",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 2065,
+          "tokens": 24,
+          "tokensPerSecond": 19.698493150919575,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.0009245376568287611,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.0009245376568287611
+              },
+              {
+                "id": 32915,
+                "token": "Mag",
+                "bytes": [
+                  77,
+                  97,
+                  103
+                ],
+                "logprob": -7.489772319793701
+              },
+              {
+                "id": 2243,
+                "token": "format",
+                "bytes": [
+                  102,
+                  111,
+                  114,
+                  109,
+                  97,
+                  116
+                ],
+                "logprob": -10.30064582824707
+              }
+            ]
+          },
+          "finishReason": "length"
+        },
+        {
+          "case": "train-tool-call",
+          "variant": "candidate-7",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick lookup_blue",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 2195,
+          "tokens": 5,
+          "tokensPerSecond": 20.36442131951268,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.01451563835144043,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.01451563835144043
+              },
+              {
+                "id": 81145,
+                "token": "unsupported",
+                "bytes": [
+                  117,
+                  110,
+                  115,
+                  117,
+                  112,
+                  112,
+                  111,
+                  114,
+                  116,
+                  101,
+                  100
+                ],
+                "logprob": -6.87108850479126
+              },
+              {
+                "id": 21020,
+                "token": "lookup",
+                "bytes": [
+                  108,
+                  111,
+                  111,
+                  107,
+                  117,
+                  112
+                ],
+                "logprob": -6.9832234382629395
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-8",
+      "weights": [
+        1,
+        0.5
+      ],
+      "phase": "train",
+      "valid": true,
+      "runs": 3,
+      "errors": 0,
+      "passed": 0,
+      "score": 0,
+      "latencyMs": 1927.6666666666667,
+      "tokensPerSecond": 18.279371609429244,
+      "observations": [
+        {
+          "case": "train-git-status",
+          "variant": "candidate-8",
+          "repeat": 0,
+          "seed": 42,
+          "text": "git status -sb",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 1225,
+          "tokens": 5,
+          "tokensPerSecond": 7.930843048616068,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -0.004100373014807701,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -0.004100373014807701
+              },
+              {
+                "id": 3445,
+                "token": "show",
+                "bytes": [
+                  115,
+                  104,
+                  111,
+                  119
+                ],
+                "logprob": -6.463263988494873
+              },
+              {
+                "id": 46562,
+                "token": "Git",
+                "bytes": [
+                  71,
+                  105,
+                  116
+                ],
+                "logprob": -7.271045207977295
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-image-info",
+          "variant": "candidate-8",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick format -d 10000000px200000000",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 1137,
+          "tokens": 24,
+          "tokensPerSecond": 34.70158148685716,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.6637900471687317,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.6637900471687317
+              },
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -2.6106836795806885
+              },
+              {
+                "id": 1805,
+                "token": "image",
+                "bytes": [
+                  105,
+                  109,
+                  97,
+                  103,
+                  101
+                ],
+                "logprob": -3.2678351402282715
+              }
+            ]
+          },
+          "finishReason": "length"
+        },
+        {
+          "case": "train-tool-call",
+          "variant": "candidate-8",
+          "repeat": 0,
+          "seed": 42,
+          "text": "lookup color",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 3421,
+          "tokens": 3,
+          "tokensPerSecond": 12.20569029281451,
+          "firstTokenEvidence": {
+            "id": 21020,
+            "token": "lookup",
+            "bytes": [
+              108,
+              111,
+              111,
+              107,
+              117,
+              112
+            ],
+            "logprob": -1.3422812223434448,
+            "top_logprobs": [
+              {
+                "id": 21020,
+                "token": "lookup",
+                "bytes": [
+                  108,
+                  111,
+                  111,
+                  107,
+                  117,
+                  112
+                ],
+                "logprob": -1.3422812223434448
+              },
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -1.6076411008834839
+              },
+              {
+                "id": 7201,
+                "token": "look",
+                "bytes": [
+                  108,
+                  111,
+                  111,
+                  107
+                ],
+                "logprob": -2.6208629608154297
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-9",
+      "weights": [
+        1,
+        1
+      ],
+      "phase": "train",
+      "valid": true,
+      "runs": 3,
+      "errors": 0,
+      "passed": 0,
+      "score": 0,
+      "latencyMs": 1833,
+      "tokensPerSecond": 21.966366554651543,
+      "observations": [
+        {
+          "case": "train-git-status",
+          "variant": "candidate-9",
+          "repeat": 0,
+          "seed": 42,
+          "text": "git status 100,10000000000000000",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 2336,
+          "tokens": 24,
+          "tokensPerSecond": 17.101668676732363,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -0.9308645129203796,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -0.9308645129203796
+              },
+              {
+                "id": 3445,
+                "token": "show",
+                "bytes": [
+                  115,
+                  104,
+                  111,
+                  119
+                ],
+                "logprob": -1.7357008457183838
+              },
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -2.263990640640259
+              }
+            ]
+          },
+          "finishReason": "length"
+        },
+        {
+          "case": "train-image-info",
+          "variant": "candidate-9",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick input.jpg -format image.png",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 519,
+          "tokens": 9,
+          "tokensPerSecond": 32.2222043209976,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.03480604663491249,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.03480604663491249
+              },
+              {
+                "id": 79,
+                "token": "p",
+                "bytes": [
+                  112
+                ],
+                "logprob": -6.310616493225098
+              },
+              {
+                "id": 76,
+                "token": "m",
+                "bytes": [
+                  109
+                ],
+                "logprob": -6.412245273590088
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "train-tool-call",
+          "variant": "candidate-9",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick lookup color blue",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 2644,
+          "tokens": 6,
+          "tokensPerSecond": 16.575226666224662,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.15138643980026245,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.15138643980026245
+              },
+              {
+                "id": 21020,
+                "token": "lookup",
+                "bytes": [
+                  108,
+                  111,
+                  111,
+                  107,
+                  117,
+                  112
+                ],
+                "logprob": -3.8563406467437744
+              },
+              {
+                "id": 7201,
+                "token": "look",
+                "bytes": [
+                  108,
+                  111,
+                  111,
+                  107
+                ],
+                "logprob": -5.042518615722656
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "candidateId": "candidate-10",
+      "weights": [
+        0,
+        0
+      ],
+      "phase": "validation",
+      "valid": true,
+      "runs": 3,
+      "errors": 0,
+      "passed": 3,
+      "score": 1,
+      "latencyMs": 1394,
+      "tokensPerSecond": 20.126687021519448,
+      "observations": [
+        {
+          "case": "validation-git-branch",
+          "variant": "candidate-10",
+          "repeat": 0,
+          "seed": 139,
+          "text": "git branch",
+          "toolCalls": [],
+          "pass": true,
+          "latencyMs": 576,
+          "tokens": 3,
+          "tokensPerSecond": 9.983128512813346,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -0.35835134983062744,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -0.35835134983062744
+              },
+              {
+                "id": 63,
+                "token": "`",
+                "bytes": [
+                  96
+                ],
+                "logprob": -1.244932770729065
+              },
+              {
+                "id": 16345,
+                "token": " git",
+                "bytes": [
+                  32,
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -5.941500186920166
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "validation-image-resize",
+          "variant": "candidate-10",
+          "repeat": 0,
+          "seed": 139,
+          "text": "convert input.png -resize 50% output.png",
+          "toolCalls": [],
+          "pass": true,
+          "latencyMs": 2219,
+          "tokens": 12,
+          "tokensPerSecond": 13.510891006413988,
+          "firstTokenEvidence": {
+            "id": 14166,
+            "token": "convert",
+            "bytes": [
+              99,
+              111,
+              110,
+              118,
+              101,
+              114,
+              116
+            ],
+            "logprob": -0.5452296733856201,
+            "top_logprobs": [
+              {
+                "id": 14166,
+                "token": "convert",
+                "bytes": [
+                  99,
+                  111,
+                  110,
+                  118,
+                  101,
+                  114,
+                  116
+                ],
+                "logprob": -0.5452296733856201
+              },
+              {
+                "id": 17347,
+                "token": "resize",
+                "bytes": [
+                  114,
+                  101,
+                  115,
+                  105,
+                  122,
+                  101
+                ],
+                "logprob": -2.3563544750213623
+              },
+              {
+                "id": 318,
+                "token": "im",
+                "bytes": [
+                  105,
+                  109
+                ],
+                "logprob": -2.639714002609253
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "validation-tool-call",
+          "variant": "candidate-10",
+          "repeat": 0,
+          "seed": 139,
+          "text": "",
+          "toolCalls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_temperature",
+                "arguments": "{\"city\": \"London\"}"
+              },
+              "id": "9Fd7V3k9hsBER7GIEBmjiWnC4Ma5qjj2"
+            }
+          ],
+          "pass": true,
+          "latencyMs": 1387,
+          "tokens": 20,
+          "tokensPerSecond": 36.886041545331004,
+          "firstTokenEvidence": {
+            "id": 151657,
+            "token": "<tool_call>",
+            "bytes": [
+              60,
+              116,
+              111,
+              111,
+              108,
+              95,
+              99,
+              97,
+              108,
+              108,
+              62
+            ],
+            "logprob": -0.01622670143842697,
+            "top_logprobs": [
+              {
+                "id": 151657,
+                "token": "<tool_call>",
+                "bytes": [
+                  60,
+                  116,
+                  111,
+                  111,
+                  108,
+                  95,
+                  99,
+                  97,
+                  108,
+                  108,
+                  62
+                ],
+                "logprob": -0.01622670143842697
+              },
+              {
+                "id": 151645,
+                "token": "",
+                "bytes": [],
+                "logprob": -6.888854026794434
+              },
+              {
+                "id": 40690,
+                "token": "Temperature",
+                "bytes": [
+                  84,
+                  101,
+                  109,
+                  112,
+                  101,
+                  114,
+                  97,
+                  116,
+                  117,
+                  114,
+                  101
+                ],
+                "logprob": -7.373805046081543
+              }
+            ]
+          },
+          "finishReason": "tool_calls"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-11",
+      "weights": [
+        0.5,
+        0
+      ],
+      "phase": "validation",
+      "valid": true,
+      "runs": 3,
+      "errors": 0,
+      "passed": 1,
+      "score": 0.3333333333333333,
+      "latencyMs": 1317.6666666666667,
+      "tokensPerSecond": 21.528394185453134,
+      "observations": [
+        {
+          "case": "validation-git-branch",
+          "variant": "candidate-11",
+          "repeat": 0,
+          "seed": 139,
+          "text": "git branch",
+          "toolCalls": [],
+          "pass": true,
+          "latencyMs": 525,
+          "tokens": 3,
+          "tokensPerSecond": 16.949439821013915,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -0.000037313202483346686,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -0.000037313202483346686
+              },
+              {
+                "id": 16345,
+                "token": " git",
+                "bytes": [
+                  32,
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -10.63544750213623
+              },
+              {
+                "id": 46562,
+                "token": "Git",
+                "bytes": [
+                  71,
+                  105,
+                  116
+                ],
+                "logprob": -11.474356651306152
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "validation-image-resize",
+          "variant": "candidate-11",
+          "repeat": 0,
+          "seed": 139,
+          "text": "git resize input.png",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 2334,
+          "tokens": 5,
+          "tokensPerSecond": 8.814611099358297,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -1.0206036567687988,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -1.0206036567687988
+              },
+              {
+                "id": 1892,
+                "token": "img",
+                "bytes": [
+                  105,
+                  109,
+                  103
+                ],
+                "logprob": -1.8550515174865723
+              },
+              {
+                "id": 1906,
+                "token": "Image",
+                "bytes": [
+                  73,
+                  109,
+                  97,
+                  103,
+                  101
+                ],
+                "logprob": -2.086742877960205
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "validation-tool-call",
+          "variant": "candidate-11",
+          "repeat": 0,
+          "seed": 139,
+          "text": "get_temperature(city=\"London\")",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 1094,
+          "tokens": 7,
+          "tokensPerSecond": 38.821131635987186,
+          "firstTokenEvidence": {
+            "id": 455,
+            "token": "get",
+            "bytes": [
+              103,
+              101,
+              116
+            ],
+            "logprob": -1.2704360485076904,
+            "top_logprobs": [
+              {
+                "id": 455,
+                "token": "get",
+                "bytes": [
+                  103,
+                  101,
+                  116
+                ],
+                "logprob": -1.2704360485076904
+              },
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -2.1516788005828857
+              },
+              {
+                "id": 39572,
+                "token": "London",
+                "bytes": [
+                  76,
+                  111,
+                  110,
+                  100,
+                  111,
+                  110
+                ],
+                "logprob": -2.421187162399292
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-12",
+      "weights": [
+        0,
+        0.5
+      ],
+      "phase": "validation",
+      "valid": true,
+      "runs": 3,
+      "errors": 0,
+      "passed": 1,
+      "score": 0.3333333333333333,
+      "latencyMs": 3142.3333333333335,
+      "tokensPerSecond": 11.670977662933405,
+      "observations": [
+        {
+          "case": "validation-git-branch",
+          "variant": "candidate-12",
+          "repeat": 0,
+          "seed": 139,
+          "text": "git branches -l",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 1798,
+          "tokens": 5,
+          "tokensPerSecond": 3.1547010171544754,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -0.6966217756271362,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -0.6966217756271362
+              },
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.8679226636886597
+              },
+              {
+                "id": 46562,
+                "token": "Git",
+                "bytes": [
+                  71,
+                  105,
+                  116
+                ],
+                "logprob": -5.280207633972168
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "validation-image-resize",
+          "variant": "candidate-12",
+          "repeat": 0,
+          "seed": 139,
+          "text": "magick input.png -resize 50% output.png",
+          "toolCalls": [],
+          "pass": true,
+          "latencyMs": 1057,
+          "tokens": 13,
+          "tokensPerSecond": 27.55111880501614,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.0005290118861012161,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.0005290118861012161
+              },
+              {
+                "id": 32915,
+                "token": "Mag",
+                "bytes": [
+                  77,
+                  97,
+                  103
+                ],
+                "logprob": -8.185351371765137
+              },
+              {
+                "id": 1805,
+                "token": "image",
+                "bytes": [
+                  105,
+                  109,
+                  97,
+                  103,
+                  101
+                ],
+                "logprob": -9.52818775177002
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "validation-tool-call",
+          "variant": "candidate-12",
+          "repeat": 0,
+          "seed": 139,
+          "text": "get_temperature tool is not available in the current version of Alibaba Cloud.",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 6572,
+          "tokens": 15,
+          "tokensPerSecond": 4.307113166629595,
+          "firstTokenEvidence": {
+            "id": 455,
+            "token": "get",
+            "bytes": [
+              103,
+              101,
+              116
+            ],
+            "logprob": -0.7905316948890686,
+            "top_logprobs": [
+              {
+                "id": 455,
+                "token": "get",
+                "bytes": [
+                  103,
+                  101,
+                  116
+                ],
+                "logprob": -0.7905316948890686
+              },
+              {
+                "id": 27,
+                "token": "<",
+                "bytes": [
+                  60
+                ],
+                "logprob": -3.3647408485412598
+              },
+              {
+                "id": 34558,
+                "token": "temperature",
+                "bytes": [
+                  116,
+                  101,
+                  109,
+                  112,
+                  101,
+                  114,
+                  97,
+                  116,
+                  117,
+                  114,
+                  101
+                ],
+                "logprob": -3.514120578765869
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-13",
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "phase": "validation",
+      "valid": true,
+      "runs": 3,
+      "errors": 0,
+      "passed": 1,
+      "score": 0.3333333333333333,
+      "latencyMs": 3468.3333333333335,
+      "tokensPerSecond": 4.796886879568848,
+      "observations": [
+        {
+          "case": "validation-git-branch",
+          "variant": "candidate-13",
+          "repeat": 0,
+          "seed": 139,
+          "text": "git branch -l",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 1697,
+          "tokens": 5,
+          "tokensPerSecond": 3.9477398202594056,
+          "firstTokenEvidence": {
+            "id": 12882,
+            "token": "git",
+            "bytes": [
+              103,
+              105,
+              116
+            ],
+            "logprob": -0.0004891161224804819,
+            "top_logprobs": [
+              {
+                "id": 12882,
+                "token": "git",
+                "bytes": [
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -0.0004891161224804819
+              },
+              {
+                "id": 46562,
+                "token": "Git",
+                "bytes": [
+                  71,
+                  105,
+                  116
+                ],
+                "logprob": -7.995818138122559
+              },
+              {
+                "id": 16345,
+                "token": " git",
+                "bytes": [
+                  32,
+                  103,
+                  105,
+                  116
+                ],
+                "logprob": -10.183609962463379
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "validation-image-resize",
+          "variant": "candidate-13",
+          "repeat": 0,
+          "seed": 139,
+          "text": "magick input.png -resize 50% output.png",
+          "toolCalls": [],
+          "pass": true,
+          "latencyMs": 3735,
+          "tokens": 13,
+          "tokensPerSecond": 3.7938078101224484,
+          "firstTokenEvidence": {
+            "id": 30506,
+            "token": "mag",
+            "bytes": [
+              109,
+              97,
+              103
+            ],
+            "logprob": -0.0022998652420938015,
+            "top_logprobs": [
+              {
+                "id": 30506,
+                "token": "mag",
+                "bytes": [
+                  109,
+                  97,
+                  103
+                ],
+                "logprob": -0.0022998652420938015
+              },
+              {
+                "id": 32915,
+                "token": "Mag",
+                "bytes": [
+                  77,
+                  97,
+                  103
+                ],
+                "logprob": -7.952172756195068
+              },
+              {
+                "id": 17347,
+                "token": "resize",
+                "bytes": [
+                  114,
+                  101,
+                  115,
+                  105,
+                  122,
+                  101
+                ],
+                "logprob": -8.073076248168945
+              }
+            ]
+          },
+          "finishReason": "stop"
+        },
+        {
+          "case": "validation-tool-call",
+          "variant": "candidate-13",
+          "repeat": 0,
+          "seed": 139,
+          "text": "get_temperature tool for London",
+          "toolCalls": [],
+          "pass": false,
+          "latencyMs": 4973,
+          "tokens": 6,
+          "tokensPerSecond": 6.64911300832469,
+          "firstTokenEvidence": {
+            "id": 455,
+            "token": "get",
+            "bytes": [
+              103,
+              101,
+              116
+            ],
+            "logprob": -0.6948105692863464,
+            "top_logprobs": [
+              {
+                "id": 455,
+                "token": "get",
+                "bytes": [
+                  103,
+                  101,
+                  116
+                ],
+                "logprob": -0.6948105692863464
+              },
+              {
+                "id": 12669,
+                "token": "python",
+                "bytes": [
+                  112,
+                  121,
+                  116,
+                  104,
+                  111,
+                  110
+                ],
+                "logprob": -2.9874589443206787
+              },
+              {
+                "id": 19925,
+                "token": "curl",
+                "bytes": [
+                  99,
+                  117,
+                  114,
+                  108
+                ],
+                "logprob": -3.5872018337249756
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    }
+  ]
+}

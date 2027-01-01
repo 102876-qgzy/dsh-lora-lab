@@ -1,0 +1,29 @@
+name: Bug report / 问题反馈
+description: Report a reproducible LoRA Lab issue
+title: "[Bug] "
+body:
+  - type: input
+    id: host
+    attributes:
+      label: DeepSeek Harness version
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: llama.cpp version, operating system
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps / 复现步骤
+      description: Include non-sensitive model architecture, adapter IDs and scale configuration; never include keys or private chats
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual outcome
+    validations:
+      required: true

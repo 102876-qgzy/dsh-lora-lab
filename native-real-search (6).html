@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LoRA Lab · 权重寻优报告</title><style>body{background:#101321;color:#eef0fa;font:16px/1.65 system-ui;margin:auto;max-width:1120px;padding:24px}h1{font-size:2rem;margin-bottom:2px}p{color:#b3bbd2}section{border:1px solid #343957;background:#191e30;padding:22px;border-radius:14px;margin:18px 0;overflow:auto}table{border-collapse:collapse;width:100%}th,td{padding:9px;text-align:left;border-bottom:1px solid #343957;white-space:nowrap}code,pre{color:#c8ceff;white-space:pre-wrap;overflow-wrap:anywhere}details{border-bottom:1px solid #343957;padding:10px}summary{cursor:pointer}.stats{display:flex;gap:12px;flex-wrap:wrap}.stats div{flex:1;min-width:135px;border:1px solid #343957;background:#191e30;padding:16px;border-radius:12px}.stats b{font-size:1.4rem;color:#a6e8d0;display:block}.barrow{display:grid;grid-template-columns:minmax(120px,2fr) 3fr 60px;gap:12px;align-items:center;margin:10px 0}.track{height:10px;background:#343957;border-radius:8px;overflow:hidden}.track span{display:block;height:100%;background:#9f8bff;border-radius:8px}</style><h1>LoRA Lab / 权重寻优实验</h1><p>qwen.gguf · 2027-01-01T13:57:49.317Z · grid</p><div class="stats"><div>采样预算<b>8 / 9</b></div><div>训练候选<b>4 / 4</b></div><div>独立验证候选<b>4</b></div><div>验证变化<b>+0.0 pp</b></div></div><section><h2>保留全零基线</h2><p>训练阶段胜出 #0=0 / #1=0；验证阶段候选得分 100.0%，基线 100.0%。</p><p>推荐权重：<code>#0=0 / #1=0</code></p><p>搜索停止：grid-exhausted；全局状态前后一致：true。验证集只比较事先选出的组合，不参与搜索。</p></section><section><h2>训练评分排名</h2><div class="barrow"><code>#0=0 / #1=0</code><div class="track"><span style="width:100%"></span></div><b>100.0%</b></div><div class="barrow"><code>#0=0 / #1=1</code><div class="track"><span style="width:0%"></span></div><b>0.0%</b></div><div class="barrow"><code>#0=1 / #1=0</code><div class="track"><span style="width:0%"></span></div><b>0.0%</b></div><div class="barrow"><code>#0=1 / #1=1</code><div class="track"><span style="width:0%"></span></div><b>0.0%</b></div><table><thead><tr><th>权重</th><th>得分</th><th>通过 / 请求</th><th>错误</th><th>延迟 ms</th></tr></thead><tbody><tr><td>#0=0 / #1=0</td><td>100.0%</td><td>1 / 1</td><td>0</td><td>1350.0</td></tr><tr><td>#0=0 / #1=1</td><td>0.0%</td><td>0 / 1</td><td>0</td><td>1768.0</td></tr><tr><td>#0=1 / #1=0</td><td>0.0%</td><td>0 / 1</td><td>0</td><td>1462.0</td></tr><tr><td>#0=1 / #1=1</td><td>0.0%</td><td>0 / 1</td><td>0</td><td>1114.0</td></tr></tbody></table></section><section><h2>独立验证</h2><table><thead><tr><th>权重</th><th>得分</th><th>通过 / 请求</th><th>错误</th></tr></thead><tbody><tr><td>#0=0 / #1=0</td><td>100.0%</td><td>1 / 1</td><td>0</td></tr><tr><td>#0=1 / #1=0</td><td>0.0%</td><td>0 / 1</td><td>0</td></tr><tr><td>#0=0 / #1=1</td><td>0.0%</td><td>0 / 1</td><td>0</td></tr><tr><td>#0=1 / #1=1</td><td>0.0%</td><td>0 / 1</td><td>0</td></tr></tbody></table></section><section><h2>LoRA 两两交互分析</h2><p>交互项 = S(A+B) − S(A) − S(B) + S(0)。负项且混合低于较优单项才标记冲突；正项且混合优于较优单项标记增强。这里是行为评测，不是张量冲突证明。仅反映此验证集和所测权重。</p><table><thead><tr><th>组合</th><th>基线</th><th>仅 A</th><th>仅 B</th><th>A+B</th><th>交互项</th><th>比最佳单项</th><th>分类</th></tr></thead><tbody><tr><td>#0 @ 1 / #1 @ 1</td><td>100.0%</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>+100.0 pp</td><td>+0.0 pp</td><td>混合效应</td></tr></tbody></table></section><section><h2>可复现配置</h2><code>1cace5266df6c69882c811628f296cf8d3682c6536ee5b574abb6e67ac106d91</code><pre>{
+  &quot;axes&quot;: [
+    {
+      &quot;id&quot;: 0,
+      &quot;scales&quot;: [
+        0,
+        1
+      ]
+    },
+    {
+      &quot;id&quot;: 1,
+      &quot;scales&quot;: [
+        0,
+        1
+      ]
+    }
+  ],
+  &quot;method&quot;: &quot;grid&quot;,
+  &quot;beamWidth&quot;: 3,
+  &quot;maxGenerations&quot;: 9,
+  &quot;seed&quot;: 42,
+  &quot;validationSeed&quot;: 139,
+  &quot;maxTokens&quot;: 16,
+  &quot;repeats&quot;: 1,
+  &quot;trainCases&quot;: [
+    {
+      &quot;id&quot;: &quot;train-1&quot;,
+      &quot;mode&quot;: &quot;chat&quot;,
+      &quot;messages&quot;: [
+        {
+          &quot;role&quot;: &quot;user&quot;,
+          &quot;content&quot;: &quot;What is the capital of France? Answer with the city name only.&quot;
+        }
+      ],
+      &quot;tools&quot;: [],
+      &quot;expect&quot;: {
+        &quot;type&quot;: &quot;contains&quot;,
+        &quot;value&quot;: &quot;Paris&quot;
+      }
+    }
+  ],
+  &quot;validationCases&quot;: [
+    {
+      &quot;id&quot;: &quot;validation-2&quot;,
+      &quot;mode&quot;: &quot;chat&quot;,
+      &quot;messages&quot;: [
+        {
+          &quot;role&quot;: &quot;user&quot;,
+          &quot;content&quot;: &quot;What is the capital of Italy? Answer with the city name only.&quot;
+        }
+      ],
+      &quot;tools&quot;: [],
+      &quot;expect&quot;: {
+        &quot;type&quot;: &quot;contains&quot;,
+        &quot;value&quot;: &quot;Rome&quot;
+      }
+    }
+  ],
+  &quot;gridSize&quot;: 4,
+  &quot;trainLimit&quot;: 4,
+  &quot;reservedValidationGenerations&quot;: 5
+}</pre></section><section><h2>原始推理输出</h2><details><summary>train · #0=0 / #1=0 · 100.0%</summary><p>train-1 · 通过</p><pre>Paris</pre><pre>[]</pre></details><details><summary>train · #0=0 / #1=1 · 0.0%</summary><p>train-1 · 未过</p><pre>the capital of France is the city name only.</pre><pre>[]</pre></details><details><summary>train · #0=1 / #1=0 · 0.0%</summary><p>train-1 · 未过</p><pre>France is the capital of France</pre><pre>[]</pre></details><details><summary>train · #0=1 / #1=1 · 0.0%</summary><p>train-1 · 未过</p><pre>magick</pre><pre>[]</pre></details><details><summary>validation · #0=0 / #1=0 · 100.0%</summary><p>validation-2 · 通过</p><pre> Rome</pre><pre>[]</pre></details><details><summary>validation · #0=1 / #1=0 · 0.0%</summary><p>validation-2 · 未过</p><pre>Italy is the capital of Italy</pre><pre>[]</pre></details><details><summary>validation · #0=0 / #1=1 · 0.0%</summary><p>validation-2 · 未过</p><pre>the capital of Italy is the city name only. The name is the name of</pre><pre>[]</pre></details><details><summary>validation · #0=1 / #1=1 · 0.0%</summary><p>validation-2 · 未过</p><pre>magick</pre><pre>[]</pre></details></section></html>

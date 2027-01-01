@@ -1,0 +1,14 @@
+{
+ "method":"grid", "maxGenerations":54, "seed":42, "maxTokens":24,
+ "axes":[{"id":0,"scales":[0,0.5,1]},{"id":1,"scales":[0,0.5,1]}],
+ "trainCases":[
+   {"id":"train-git-status","mode":"chat","messages":[{"role":"system","content":"Translate the user's request into one Git command. Output only the command."},{"role":"user","content":"Show current working tree status."}],"expect":{"type":"exact","value":"git status"}},
+   {"id":"train-image-info","mode":"chat","messages":[{"role":"system","content":"Translate the user's request into one ImageMagick command. Output only the command."},{"role":"user","content":"Identify the format and dimensions of image.png."}],"expect":{"type":"contains","value":"identify"}},
+   {"id":"train-tool-call","mode":"chat","messages":[{"role":"user","content":"Use lookup_color to look up blue. Do not answer directly."}],"tools":[{"type":"function","function":{"name":"lookup_color","description":"Look up a named color","parameters":{"type":"object","properties":{"name":{"type":"string"}},"required":["name"],"additionalProperties":false}}}],"expect":{"type":"tool","name":"lookup_color","arguments":{"name":"blue"}}}
+ ],
+ "validationCases":[
+   {"id":"validation-git-branch","mode":"chat","messages":[{"role":"system","content":"Translate the user's request into one Git command. Output only the command."},{"role":"user","content":"List local Git branches."}],"expect":{"type":"exact","value":"git branch"}},
+   {"id":"validation-image-resize","mode":"chat","messages":[{"role":"system","content":"Translate the user's request into one ImageMagick command. Output only the command."},{"role":"user","content":"Resize input.png to 50% and save as output.png."}],"expect":{"type":"contains","value":"-resize 50%"}},
+   {"id":"validation-tool-call","mode":"chat","messages":[{"role":"user","content":"Call the get_temperature tool for London. Do not answer directly."}],"tools":[{"type":"function","function":{"name":"get_temperature","description":"Get the temperature for a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}}],"expect":{"type":"tool","name":"get_temperature","arguments":{"city":"London"}}}
+ ]
+}

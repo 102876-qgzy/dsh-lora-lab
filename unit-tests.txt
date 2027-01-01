@@ -1,0 +1,47 @@
+
+> dsh-lora-lab@0.2.0 test
+> node --test
+
+✔ loopback normalization (1.555977ms)
+✔ blocks non-local URLs, credentials, redirect targets and paths (0.648167ms)
+✔ materializes every adapter scale including zeros (2.078044ms)
+✔ rejects unknown adapter (0.708178ms)
+✔ rejects out-of-range and nonnumeric weights (0.373643ms)
+✔ rejects missing baseline, duplicate IDs, duplicate variants (0.824013ms)
+✔ rejects too-large experiments (0.279451ms)
+✔ no loaded adapters error (0.646415ms)
+✔ exact score trims whitespace; observe is unscored (0.27183ms)
+✔ tool arguments are structurally compared without execution (0.468837ms)
+✔ stable config hash ignores object key order (0.184378ms)
+✔ comparison sends explicit weights without any global mutation (2.859242ms)
+✔ error is not counted as successful or scored (0.522528ms)
+✔ detects global state drift (0.456188ms)
+✔ cancellation stops experiment (0.383799ms)
+✔ rejects global writes even before networking (4.783409ms)
+✔ report escapes model content (0.348215ms)
+✔ grid calculates reserve and exact space (3.186156ms)
+✔ rejects non-disjoint datasets (0.702129ms)
+✔ rejects duplicate prompts in same split (0.337309ms)
+✔ rejects observe-only scoring (0.284539ms)
+✔ rejects unknown adapter, missing 0, duplicate scales (0.238539ms)
+✔ grid cannot exceed budget (0.525252ms)
+✔ grid searches all combinations and retains disjoint validation (19.055049ms)
+✔ holdout does not reselect another candidate; overfit winner rejected (1.90296ms)
+✔ ties prefer baseline with least intervention (3.81928ms)
+✔ beam respects tight budget and reserves all validation combinations (1.128642ms)
+✔ beam expands a good parent (1.327122ms)
+✔ negative interaction and worse pair is conflict (1.340541ms)
+✔ positive interaction and better pair is synergy (1.165007ms)
+✔ unpaired evidence is inconclusive (0.16592ms)
+✔ failed candidate makes recommendation inconclusive (3.483383ms)
+✔ server drift aborts search (0.443529ms)
+✔ cancellation before model request (0.227192ms)
+✔ search report escapes prompt and output (1.523708ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 389.986747

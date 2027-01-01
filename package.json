@@ -1,0 +1,97 @@
+{
+  "name": "dsh-lora-lab",
+  "version": "0.3.1",
+  "description": "DeepSeek Harness 原生 LoRA 权重调节与自动寻优插件 | Local LLM LoRA weight mixer, A/B evaluation, GGUF adapter search and interaction analysis for llama.cpp",
+  "type": "module",
+  "main": "./src/plugin.js",
+  "exports": {
+    ".": "./src/plugin.js",
+    "./core": "./src/lab.js",
+    "./search": "./src/search.js",
+    "./client": "./src/client.js",
+    "./typert": "./src/typert.js",
+    "./icon": "./assets/icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "bin": {
+    "dsh-lora-lab": "./bin/lab.js"
+  },
+  "files": [
+    "src/lab.js",
+    "src/search.js",
+    "src/report.js",
+    "src/plugin.js",
+    "src/native-jobs.js",
+    "src/native-remote.js",
+    "src/typert.js",
+    "src/client.js",
+    "examples",
+    "README.md",
+    "QUICKSTART.md",
+    "LICENSE",
+    "cordis.patch.yml",
+    "bin/lab.js",
+    "README.en.md",
+    "CHANGELOG.md",
+    "docs/FAQ.md",
+    "docs/ARCHITECTURE.md",
+    "locale",
+    "assets/icon.svg",
+    "llms.txt",
+    "assets/native-panel.png"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": "0.4.0-rc.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.2"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build:client": "node scripts/build-client.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "deepseek",
+    "lora",
+    "lora-adapter",
+    "lora-weight-scaling",
+    "lora-weight-optimization",
+    "llama-cpp",
+    "gguf",
+    "local-llm",
+    "llm-evaluation",
+    "model-evaluation",
+    "adapter-mixing",
+    "adapter-interaction",
+    "ab-testing",
+    "grid-search",
+    "beam-search",
+    "tool-calling",
+    "peft"
+  ],
+  "dependencies": {
+    "zod": "4.6.6"
+  }
+}

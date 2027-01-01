@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2027-01-01T13:57:35.231Z",
+  "configHash": "580dd55ae9d0609785cb79313174266ab3da8cb238fcc51fc44512d4dc1b1d28",
+  "config": {
+    "seed": 42,
+    "maxTokens": 1,
+    "repeats": 1,
+    "cases": [
+      {
+        "id": "manual",
+        "mode": "completion",
+        "prompt": "The capital of France is",
+        "expect": {
+          "type": "observe"
+        }
+      }
+    ],
+    "variants": [
+      {
+        "name": "全零基线",
+        "lora": [
+          {
+            "id": 0,
+            "scale": 0
+          },
+          {
+            "id": 1,
+            "scale": 0
+          }
+        ]
+      },
+      {
+        "name": "当前权重",
+        "lora": [
+          {
+            "id": 0,
+            "scale": 1
+          },
+          {
+            "id": 1,
+            "scale": 0
+          }
+        ]
+      }
+    ]
+  },
+  "serverBefore": {
+    "model": "qwen.gguf",
+    "modelFile": "qwen.gguf",
+    "build": "b13880-2836c22f3",
+    "adapters": [
+      {
+        "id": 0,
+        "name": "git.gguf",
+        "scale": 1
+      },
+      {
+        "id": 1,
+        "name": "imagemagick.gguf",
+        "scale": 1
+      }
+    ]
+  },
+  "serverAfter": {
+    "model": "qwen.gguf",
+    "modelFile": "qwen.gguf",
+    "build": "b13880-2836c22f3",
+    "adapters": [
+      {
+        "id": 0,
+        "name": "git.gguf",
+        "scale": 1
+      },
+      {
+        "id": 1,
+        "name": "imagemagick.gguf",
+        "scale": 1
+      }
+    ]
+  },
+  "globalStateUnchanged": true,
+  "valid": true,
+  "summary": [
+    {
+      "variant": "全零基线",
+      "runs": 1,
+      "errors": 0,
+      "scored": 0,
+      "passed": 0,
+      "accuracy": null,
+      "meanLatencyMs": 1969,
+      "meanTokensPerSecond": 0
+    },
+    {
+      "variant": "当前权重",
+      "runs": 1,
+      "errors": 0,
+      "scored": 0,
+      "passed": 0,
+      "accuracy": null,
+      "meanLatencyMs": 385,
+      "meanTokensPerSecond": 0
+    }
+  ],
+  "runs": [
+    {
+      "case": "manual",
+      "variant": "全零基线",
+      "repeat": 0,
+      "seed": 42,
+      "text": " Paris",
+      "toolCalls": [],
+      "pass": null,
+      "latencyMs": 1969,
+      "tokens": 1,
+      "tokensPerSecond": 0,
+      "firstTokenEvidence": {
+        "id": 12095,
+        "token": " Paris",
+        "bytes": [
+          32,
+          80,
+          97,
+          114,
+          105,
+          115
+        ],
+        "logprob": -0.7965561747550964,
+        "top_logprobs": [
+          {
+            "id": 12095,
+            "token": " Paris",
+            "bytes": [
+              32,
+              80,
+              97,
+              114,
+              105,
+              115
+            ],
+            "logprob": -0.7965561747550964
+          },
+          {
+            "id": 32671,
+            "token": " ______",
+            "bytes": [
+              32,
+              95,
+              95,
+              95,
+              95,
+              95,
+              95
+            ],
+            "logprob": -2.5585849285125732
+          },
+          {
+            "id": 1304,
+            "token": " __",
+            "bytes": [
+              32,
+              95,
+              95
+            ],
+            "logprob": -2.7367913722991943
+          }
+        ]
+      },
+      "finishReason": "limit"
+    },
+    {
+      "case": "manual",
+      "variant": "当前权重",
+      "repeat": 0,
+      "seed": 42,
+      "text": " Paris",
+      "toolCalls": [],
+      "pass": null,
+      "latencyMs": 385,
+      "tokens": 1,
+      "tokensPerSecond": 0,
+      "firstTokenEvidence": {
+        "id": 12095,
+        "token": " Paris",
+        "bytes": [
+          32,
+          80,
+          97,
+          114,
+          105,
+          115
+        ],
+        "logprob": -2.264606475830078,
+        "top_logprobs": [
+          {
+            "id": 12095,
+            "token": " Paris",
+            "bytes": [
+              32,
+              80,
+              97,
+              114,
+              105,
+              115
+            ],
+            "logprob": -2.264606475830078
+          },
+          {
+            "id": 2598,
+            "token": " called",
+            "bytes": [
+              32,
+              99,
+              97,
+              108,
+              108,
+              101,
+              100
+            ],
+            "logprob": -2.759990930557251
+          },
+          {
+            "id": 279,
+            "token": " the",
+            "bytes": [
+              32,
+              116,
+              104,
+              101
+            ],
+            "logprob": -2.8117783069610596
+          }
+        ]
+      },
+      "finishReason": "limit"
+    }
+  ]
+}

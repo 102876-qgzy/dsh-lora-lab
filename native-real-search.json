@@ -1,0 +1,733 @@
+{
+  "schemaVersion": 2,
+  "kind": "lora-weight-search",
+  "createdAt": "2027-01-01T14:07:55.784Z",
+  "configHash": "1cace5266df6c69882c811628f296cf8d3682c6536ee5b574abb6e67ac106d91",
+  "config": {
+    "axes": [
+      {
+        "id": 0,
+        "scales": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": 1,
+        "scales": [
+          0,
+          1
+        ]
+      }
+    ],
+    "method": "grid",
+    "beamWidth": 3,
+    "maxGenerations": 9,
+    "seed": 42,
+    "validationSeed": 139,
+    "maxTokens": 16,
+    "repeats": 1,
+    "trainCases": [
+      {
+        "id": "train-1",
+        "mode": "chat",
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is the capital of France? Answer with the city name only."
+          }
+        ],
+        "tools": [],
+        "expect": {
+          "type": "contains",
+          "value": "Paris"
+        }
+      }
+    ],
+    "validationCases": [
+      {
+        "id": "validation-2",
+        "mode": "chat",
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is the capital of Italy? Answer with the city name only."
+          }
+        ],
+        "tools": [],
+        "expect": {
+          "type": "contains",
+          "value": "Rome"
+        }
+      }
+    ],
+    "gridSize": 4,
+    "trainLimit": 4,
+    "reservedValidationGenerations": 5
+  },
+  "serverBefore": {
+    "model": "qwen.gguf",
+    "modelFile": "qwen.gguf",
+    "build": "b13880-2836c22f3",
+    "adapters": [
+      {
+        "id": 0,
+        "name": "git.gguf",
+        "scale": 1
+      },
+      {
+        "id": 1,
+        "name": "imagemagick.gguf",
+        "scale": 1
+      }
+    ]
+  },
+  "serverAfter": {
+    "model": "qwen.gguf",
+    "modelFile": "qwen.gguf",
+    "build": "b13880-2836c22f3",
+    "adapters": [
+      {
+        "id": 0,
+        "name": "git.gguf",
+        "scale": 1
+      },
+      {
+        "id": 1,
+        "name": "imagemagick.gguf",
+        "scale": 1
+      }
+    ]
+  },
+  "globalStateUnchanged": true,
+  "valid": true,
+  "method": "grid",
+  "searchSpace": 4,
+  "trainCandidates": 4,
+  "validationCandidates": 4,
+  "generations": 8,
+  "budget": 9,
+  "stopReason": "grid-exhausted",
+  "trainingWinner": {
+    "candidateId": "candidate-1",
+    "weights": [
+      0,
+      0
+    ],
+    "phase": "train",
+    "valid": true,
+    "runs": 1,
+    "errors": 0,
+    "passed": 1,
+    "score": 1,
+    "latencyMs": 1681,
+    "tokensPerSecond": 1.6124272996841256,
+    "observations": [
+      {
+        "case": "train-1",
+        "variant": "candidate-1",
+        "repeat": 0,
+        "seed": 42,
+        "text": "Paris",
+        "toolCalls": [],
+        "pass": true,
+        "weightEvidence": "not-reported",
+        "latencyMs": 1681,
+        "tokens": 2,
+        "tokensPerSecond": 1.6124272996841256,
+        "firstTokenEvidence": {
+          "token": "Paris",
+          "logprob": -0.008756117895245552,
+          "top_logprobs": [
+            {
+              "token": "Paris",
+              "logprob": -0.008756117895245552
+            },
+            {
+              "token": "巴黎",
+              "logprob": -5.824466228485107
+            },
+            {
+              "token": " Paris",
+              "logprob": -5.857354640960693
+            }
+          ]
+        },
+        "finishReason": "stop"
+      }
+    ]
+  },
+  "trainingBaseline": {
+    "candidateId": "candidate-1",
+    "weights": [
+      0,
+      0
+    ],
+    "phase": "train",
+    "valid": true,
+    "runs": 1,
+    "errors": 0,
+    "passed": 1,
+    "score": 1,
+    "latencyMs": 1681,
+    "tokensPerSecond": 1.6124272996841256,
+    "observations": [
+      {
+        "case": "train-1",
+        "variant": "candidate-1",
+        "repeat": 0,
+        "seed": 42,
+        "text": "Paris",
+        "toolCalls": [],
+        "pass": true,
+        "weightEvidence": "not-reported",
+        "latencyMs": 1681,
+        "tokens": 2,
+        "tokensPerSecond": 1.6124272996841256,
+        "firstTokenEvidence": {
+          "token": "Paris",
+          "logprob": -0.008756117895245552,
+          "top_logprobs": [
+            {
+              "token": "Paris",
+              "logprob": -0.008756117895245552
+            },
+            {
+              "token": "巴黎",
+              "logprob": -5.824466228485107
+            },
+            {
+              "token": " Paris",
+              "logprob": -5.857354640960693
+            }
+          ]
+        },
+        "finishReason": "stop"
+      }
+    ]
+  },
+  "validationWinner": {
+    "candidateId": "candidate-5",
+    "weights": [
+      0,
+      0
+    ],
+    "phase": "validation",
+    "valid": true,
+    "runs": 1,
+    "errors": 0,
+    "passed": 1,
+    "score": 1,
+    "latencyMs": 1249,
+    "tokensPerSecond": 11.49359232228033,
+    "observations": [
+      {
+        "case": "validation-2",
+        "variant": "candidate-5",
+        "repeat": 0,
+        "seed": 139,
+        "text": " Rome",
+        "toolCalls": [],
+        "pass": true,
+        "weightEvidence": "not-reported",
+        "latencyMs": 1249,
+        "tokens": 2,
+        "tokensPerSecond": 11.49359232228033,
+        "firstTokenEvidence": {
+          "token": " Rome",
+          "logprob": -0.622644305229187,
+          "top_logprobs": [
+            {
+              "token": " Rome",
+              "logprob": -0.622644305229187
+            },
+            {
+              "token": "Flo",
+              "logprob": -2.038694381713867
+            },
+            {
+              "token": "R",
+              "logprob": -2.3336238861083984
+            }
+          ]
+        },
+        "finishReason": "stop"
+      }
+    ]
+  },
+  "validationBaseline": {
+    "candidateId": "candidate-5",
+    "weights": [
+      0,
+      0
+    ],
+    "phase": "validation",
+    "valid": true,
+    "runs": 1,
+    "errors": 0,
+    "passed": 1,
+    "score": 1,
+    "latencyMs": 1249,
+    "tokensPerSecond": 11.49359232228033,
+    "observations": [
+      {
+        "case": "validation-2",
+        "variant": "candidate-5",
+        "repeat": 0,
+        "seed": 139,
+        "text": " Rome",
+        "toolCalls": [],
+        "pass": true,
+        "weightEvidence": "not-reported",
+        "latencyMs": 1249,
+        "tokens": 2,
+        "tokensPerSecond": 11.49359232228033,
+        "firstTokenEvidence": {
+          "token": " Rome",
+          "logprob": -0.622644305229187,
+          "top_logprobs": [
+            {
+              "token": " Rome",
+              "logprob": -0.622644305229187
+            },
+            {
+              "token": "Flo",
+              "logprob": -2.038694381713867
+            },
+            {
+              "token": "R",
+              "logprob": -2.3336238861083984
+            }
+          ]
+        },
+        "finishReason": "stop"
+      }
+    ]
+  },
+  "recommendation": {
+    "status": "retain-baseline",
+    "weights": [
+      0,
+      0
+    ],
+    "validationDelta": 0
+  },
+  "interactionAnchors": [
+    1,
+    1
+  ],
+  "interactions": [
+    {
+      "adapterA": 0,
+      "adapterB": 1,
+      "scaleA": 1,
+      "scaleB": 1,
+      "samples": 1,
+      "baseline": 1,
+      "singleA": 0,
+      "singleB": 0,
+      "pair": 0,
+      "interaction": 1,
+      "pairVsBestSingleton": 0,
+      "positiveCases": 1,
+      "negativeCases": 0,
+      "classification": "mixed"
+    }
+  ],
+  "training": [
+    {
+      "candidateId": "candidate-1",
+      "weights": [
+        0,
+        0
+      ],
+      "phase": "train",
+      "valid": true,
+      "runs": 1,
+      "errors": 0,
+      "passed": 1,
+      "score": 1,
+      "latencyMs": 1681,
+      "tokensPerSecond": 1.6124272996841256,
+      "observations": [
+        {
+          "case": "train-1",
+          "variant": "candidate-1",
+          "repeat": 0,
+          "seed": 42,
+          "text": "Paris",
+          "toolCalls": [],
+          "pass": true,
+          "weightEvidence": "not-reported",
+          "latencyMs": 1681,
+          "tokens": 2,
+          "tokensPerSecond": 1.6124272996841256,
+          "firstTokenEvidence": {
+            "token": "Paris",
+            "logprob": -0.008756117895245552,
+            "top_logprobs": [
+              {
+                "token": "Paris",
+                "logprob": -0.008756117895245552
+              },
+              {
+                "token": "巴黎",
+                "logprob": -5.824466228485107
+              },
+              {
+                "token": " Paris",
+                "logprob": -5.857354640960693
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-3",
+      "weights": [
+        0,
+        1
+      ],
+      "phase": "train",
+      "valid": true,
+      "runs": 1,
+      "errors": 0,
+      "passed": 0,
+      "score": 0,
+      "latencyMs": 3149,
+      "tokensPerSecond": 10.76214265650577,
+      "observations": [
+        {
+          "case": "train-1",
+          "variant": "candidate-3",
+          "repeat": 0,
+          "seed": 42,
+          "text": "the capital of France is the city name only.",
+          "toolCalls": [],
+          "pass": false,
+          "weightEvidence": "not-reported",
+          "latencyMs": 3149,
+          "tokens": 11,
+          "tokensPerSecond": 10.76214265650577,
+          "firstTokenEvidence": {
+            "token": "the",
+            "logprob": -1.287244200706482,
+            "top_logprobs": [
+              {
+                "token": "the",
+                "logprob": -1.287244200706482
+              },
+              {
+                "token": "capital",
+                "logprob": -1.7168363332748413
+              },
+              {
+                "token": "The",
+                "logprob": -3.1866869926452637
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-2",
+      "weights": [
+        1,
+        0
+      ],
+      "phase": "train",
+      "valid": true,
+      "runs": 1,
+      "errors": 0,
+      "passed": 0,
+      "score": 0,
+      "latencyMs": 2013,
+      "tokensPerSecond": 9.72644376899696,
+      "observations": [
+        {
+          "case": "train-1",
+          "variant": "candidate-2",
+          "repeat": 0,
+          "seed": 42,
+          "text": "France is the capital of France",
+          "toolCalls": [],
+          "pass": false,
+          "weightEvidence": "not-reported",
+          "latencyMs": 2013,
+          "tokens": 7,
+          "tokensPerSecond": 9.72644376899696,
+          "firstTokenEvidence": {
+            "token": "France",
+            "logprob": -1.188321828842163,
+            "top_logprobs": [
+              {
+                "token": "France",
+                "logprob": -1.188321828842163
+              },
+              {
+                "token": "Paris",
+                "logprob": -2.1198270320892334
+              },
+              {
+                "token": "The",
+                "logprob": -2.670245885848999
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-4",
+      "weights": [
+        1,
+        1
+      ],
+      "phase": "train",
+      "valid": true,
+      "runs": 1,
+      "errors": 0,
+      "passed": 0,
+      "score": 0,
+      "latencyMs": 1651,
+      "tokensPerSecond": 11.906888134785973,
+      "observations": [
+        {
+          "case": "train-1",
+          "variant": "candidate-4",
+          "repeat": 0,
+          "seed": 42,
+          "text": "magick",
+          "toolCalls": [],
+          "pass": false,
+          "weightEvidence": "not-reported",
+          "latencyMs": 1651,
+          "tokens": 3,
+          "tokensPerSecond": 11.906888134785973,
+          "firstTokenEvidence": {
+            "token": "mag",
+            "logprob": -3.238112211227417,
+            "top_logprobs": [
+              {
+                "token": "mag",
+                "logprob": -3.238112211227417
+              },
+              {
+                "token": "capital",
+                "logprob": -3.6543891429901123
+              },
+              {
+                "token": "the",
+                "logprob": -4.524293899536133
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "candidateId": "candidate-5",
+      "weights": [
+        0,
+        0
+      ],
+      "phase": "validation",
+      "valid": true,
+      "runs": 1,
+      "errors": 0,
+      "passed": 1,
+      "score": 1,
+      "latencyMs": 1249,
+      "tokensPerSecond": 11.49359232228033,
+      "observations": [
+        {
+          "case": "validation-2",
+          "variant": "candidate-5",
+          "repeat": 0,
+          "seed": 139,
+          "text": " Rome",
+          "toolCalls": [],
+          "pass": true,
+          "weightEvidence": "not-reported",
+          "latencyMs": 1249,
+          "tokens": 2,
+          "tokensPerSecond": 11.49359232228033,
+          "firstTokenEvidence": {
+            "token": " Rome",
+            "logprob": -0.622644305229187,
+            "top_logprobs": [
+              {
+                "token": " Rome",
+                "logprob": -0.622644305229187
+              },
+              {
+                "token": "Flo",
+                "logprob": -2.038694381713867
+              },
+              {
+                "token": "R",
+                "logprob": -2.3336238861083984
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-6",
+      "weights": [
+        1,
+        0
+      ],
+      "phase": "validation",
+      "valid": true,
+      "runs": 1,
+      "errors": 0,
+      "passed": 0,
+      "score": 0,
+      "latencyMs": 1242,
+      "tokensPerSecond": 14.808854707858318,
+      "observations": [
+        {
+          "case": "validation-2",
+          "variant": "candidate-6",
+          "repeat": 0,
+          "seed": 139,
+          "text": "Italy is the capital of Italy",
+          "toolCalls": [],
+          "pass": false,
+          "weightEvidence": "not-reported",
+          "latencyMs": 1242,
+          "tokens": 7,
+          "tokensPerSecond": 14.808854707858318,
+          "firstTokenEvidence": {
+            "token": "Italy",
+            "logprob": -2.141371965408325,
+            "top_logprobs": [
+              {
+                "token": "Italy",
+                "logprob": -2.141371965408325
+              },
+              {
+                "token": "The",
+                "logprob": -2.1507961750030518
+              },
+              {
+                "token": "It",
+                "logprob": -3.253122568130493
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-7",
+      "weights": [
+        0,
+        1
+      ],
+      "phase": "validation",
+      "valid": true,
+      "runs": 1,
+      "errors": 0,
+      "passed": 0,
+      "score": 0,
+      "latencyMs": 4171,
+      "tokensPerSecond": 4.9374653554514225,
+      "observations": [
+        {
+          "case": "validation-2",
+          "variant": "candidate-7",
+          "repeat": 0,
+          "seed": 139,
+          "text": "the capital of Italy is the city name only. The name is the name of",
+          "toolCalls": [],
+          "pass": false,
+          "weightEvidence": "not-reported",
+          "latencyMs": 4171,
+          "tokens": 16,
+          "tokensPerSecond": 4.9374653554514225,
+          "firstTokenEvidence": {
+            "token": "the",
+            "logprob": -1.3763188123703003,
+            "top_logprobs": [
+              {
+                "token": "the",
+                "logprob": -1.3763188123703003
+              },
+              {
+                "token": "capital",
+                "logprob": -1.6845158338546753
+              },
+              {
+                "token": "it",
+                "logprob": -2.844843626022339
+              }
+            ]
+          },
+          "finishReason": "length"
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-8",
+      "weights": [
+        1,
+        1
+      ],
+      "phase": "validation",
+      "valid": true,
+      "runs": 1,
+      "errors": 0,
+      "passed": 0,
+      "score": 0,
+      "latencyMs": 2078,
+      "tokensPerSecond": 6.282117324823159,
+      "observations": [
+        {
+          "case": "validation-2",
+          "variant": "candidate-8",
+          "repeat": 0,
+          "seed": 139,
+          "text": "magick",
+          "toolCalls": [],
+          "pass": false,
+          "weightEvidence": "not-reported",
+          "latencyMs": 2078,
+          "tokens": 3,
+          "tokensPerSecond": 6.282117324823159,
+          "firstTokenEvidence": {
+            "token": "mag",
+            "logprob": -2.776319980621338,
+            "top_logprobs": [
+              {
+                "token": "mag",
+                "logprob": -2.776319980621338
+              },
+              {
+                "token": "p",
+                "logprob": -3.8132882118225098
+              },
+              {
+                "token": "capital",
+                "logprob": -3.844494342803955
+              }
+            ]
+          },
+          "finishReason": "stop"
+        }
+      ]
+    }
+  ]
+}
